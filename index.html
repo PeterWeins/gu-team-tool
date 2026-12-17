@@ -3,9 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Le.pApP · GU-Team 8.0.2</title>
+<title>Le.pApP · GU-Team 8.0.3</title>
 
 <!-- ════════════════════════════════════════════════════════════════
+     8.0.3 Werkstatt — Kalender folgt dem Schuljahr (17.12.2026)
+     ────────────────────────────────────────────────────────────────
+       · Jahreskalender wird aus dem eingestellten Schuljahr gebaut
+         (vorher fest 2025/26 im Code)
+       · NRW-Ferien amtlich nach Ferienordnung (BASS 12-61 Nr. 1)
+         von Sommer 2025 bis Sommer 2028; Karneval entfällt, weil
+         schuleigene bewegliche Ferientage nicht landesweit gelten
+       · Hinweis, wenn die FPK-Termine nicht im Schuljahr liegen
+       · Schuljahreswechsel fragt nach und lässt sich einmal
+         rückgängig machen
+     ════════════════════════════════════════════════════════════════
+
      8.0.2 Werkstatt — TOPs verschieben (16.12.2026)
      ────────────────────────────────────────────────────────────────
        · Pfeile ↑ ↓ an jedem TOP: einen Platz nach oben oder unten,
@@ -2210,7 +2222,7 @@ b,strong,th{font-weight:500}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Bereiche des GU-Team-Tools">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.0.2 Werkstatt</small></div>
+    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.0.3 Werkstatt</small></div>
   </div>
   <nav class="kg-nav" aria-label="Ansichten">
     <button class="nav-tab active" data-tab="dashboard" aria-current="page" onclick="showTab('dashboard',this)">Übersicht</button>
@@ -2238,7 +2250,7 @@ b,strong,th{font-weight:500}
 <div id="tab-dashboard" class="content">
   <div class="kg-phi">
     <header class="kg-kopf kg-feld">
-      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
       <h1 class="kg-title">Das GU-Team auf einen Blick</h1>
       <p class="kg-lead" id="kopf-lead">—</p>
     </header>
@@ -2332,7 +2344,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRGÄNGE ═══ -->
 <div id="tab-jahrgaenge" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Jahrgänge 5–10</h1>
     <p class="kg-lead">Wer in welchem Jahrgang arbeitet, welche Förderschwerpunkte dort liegen und was die Schülerverwaltung meldet.</p>
   </header>
@@ -2346,7 +2358,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ CHECKLISTE ═══ -->
 <div id="tab-checkliste" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Förderplankonferenz vorbereiten</h1>
     <p class="kg-lead">Fünf Phasen von vier Wochen vorher bis eine Woche danach. Jedes Häkchen zeigt, wer es gesetzt hat und wann.</p>
   </header>
@@ -2363,7 +2375,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRESPLANUNG ═══ -->
 <div id="tab-jahresplanung" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Jahresplanung <span class="sj" id="jp-sj-label">2025/26</span></h1>
     <p class="kg-lead">Standard-Vorschläge fürs Schuljahr. Was wann, von wem und welche zusätzlichen Aufgaben aufgenommen werden, entscheidet das GU-Team gemeinsam.</p>
     <div class="kg-kopf-zeile">
@@ -2377,7 +2389,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ TEAMSITZUNGEN ═══ -->
 <div id="tab-sitzungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Teamsitzungen <span class="sj" id="stz-sj-label">2025/26</span></h1>
     <p class="kg-lead">Donnerstags in der 5. Stunde (11:55–12:45), außer in Ferien und an Feiertagen. Anwesenheit per Klick auf das Kürzel, Tagesordnungspunkte aus dem Themenspeicher.</p>
   </header>
@@ -2392,31 +2404,19 @@ b,strong,th{font-weight:500}
 <!-- ═══ KALENDER ═══ -->
 <div id="tab-kalender" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Jahreskalender</h1>
-    <p class="kg-lead">Schuljahr 2025/26: Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
+    <p class="kg-lead" id="cal-lead">Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
   </header>
   <div class="flex ic jb"><div class="section-label" style="margin:0">Legende</div><div class="flex g8"><span style="display:flex;align-items:center;gap:var(--a0);font-size:var(--s0);color:var(--text-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--purple);display:inline-block"></span>FPK</span><span style="display:flex;align-items:center;gap:var(--a0);font-size:var(--s0);color:var(--text-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--amber-m);display:inline-block"></span>Förderpläne</span><span style="display:flex;align-items:center;gap:var(--a0);font-size:var(--s0);color:var(--text-2)"><span style="width:10px;height:10px;border-radius:2px;background:var(--gray-m);display:inline-block"></span>Ferien</span></div></div>
-  <div class="cal-grid">
-    <div class="cal-month" data-month="2025-08"><div class="cal-mhead">Aug 2025</div><div class="cal-mbody"><span class="ce ce-green">Schulstart 21.08.</span><span class="ce ce-blue">Team-Kick-off</span></div></div>
-    <div class="cal-month" data-month="2025-09"><div class="cal-mhead">Sep 2025</div><div class="cal-mbody"><span class="ce ce-blue">Vorbereitung FPK I</span><span class="ce ce-amber">FP-Bestandsaufnahme</span></div></div>
-    <div class="cal-month has-fpk" data-month="2025-10"><div class="cal-mhead">Okt 2025 · FPK I</div><div class="cal-mbody"><span class="ce ce-fpk">FPK I · 01.10. Do. 5. Std.</span><span class="ce ce-gray">Herbstferien 06.–17.10.</span></div></div>
-    <div class="cal-month" data-month="2025-11"><div class="cal-mhead">Nov 2025</div><div class="cal-mbody"><span class="ce ce-amber">FP-Fortschreibungen</span><span class="ce ce-blue">Elternabende</span></div></div>
-    <div class="cal-month school-break" data-month="2025-12"><div class="cal-mhead">Dez 2025</div><div class="cal-mbody"><span class="ce ce-amber">Zeugniskonferenzen</span><span class="ce ce-gray">Weihnachtsferien 22.12.</span></div></div>
-    <div class="cal-month" data-month="2026-01"><div class="cal-mhead">Jan 2026</div><div class="cal-mbody"><span class="ce ce-green">2. Halbjahr ab 07.01.</span><span class="ce ce-amber">FP-Überprüfung</span></div></div>
-    <div class="cal-month" data-month="2026-02"><div class="cal-mhead">Feb 2026</div><div class="cal-mbody"><span class="ce ce-red">AO-SF-Fristen</span><span class="ce ce-gray">Karneval 16.–20.02.</span></div></div>
-    <div class="cal-month school-break" data-month="2026-03"><div class="cal-mhead">Mär 2026</div><div class="cal-mbody"><span class="ce ce-blue">Vorbereitung FPK II</span><span class="ce ce-gray">Osterferien ab 23.03.</span></div></div>
-    <div class="cal-month has-fpk" data-month="2026-04"><div class="cal-mhead">Apr 2026 · FPK II</div><div class="cal-mbody"><span class="ce ce-gray">Osterferien bis 11.04.</span><span class="ce ce-fpk">FPK II · 16.04. Do. 5. Std.</span><span class="ce ce-red">2 AO-SF überfällig</span></div></div>
-    <div class="cal-month" data-month="2026-05"><div class="cal-mhead">Mai 2026</div><div class="cal-mbody"><span class="ce ce-blue">Lernstandserhebung</span><span class="ce ce-amber">FP Jg. 9 fällig</span></div></div>
-    <div class="cal-month" data-month="2026-06"><div class="cal-mhead">Jun 2026</div><div class="cal-mbody"><span class="ce ce-amber">Diagnoseblock Jg. 5</span><span class="ce ce-red">Zeugniskonferenzen</span></div></div>
-    <div class="cal-month school-break" data-month="2026-07"><div class="cal-mhead">Jul 2026</div><div class="cal-mbody"><span class="ce ce-green">Jahresabschluss</span><span class="ce ce-gray">Sommerferien ab 27.06.</span></div></div>
-  </div>
+  <div id="cal-hinweis"></div>
+  <div class="cal-grid" id="cal-grid"></div>
 </div>
 
 <!-- ═══ EINSTELLUNGEN ═══ -->
 <div id="tab-einstellungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.2 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
     <h1 class="kg-title">Einstellungen</h1>
     <p class="kg-lead">Team, Jahrgangs-Zuordnungen, Termine der Förderplankonferenzen, Schuljahreswechsel und Synchronisation.</p>
   </header>
@@ -2464,6 +2464,7 @@ b,strong,th{font-weight:500}
       </div>
       <button class="btn-secondary" style="margin-top:var(--a1)" onclick="toggleSJW()">Abbrechen</button>
     </div>
+    <div id="sjw-undo"></div>
   </div>
 
   <!-- Team verwalten -->
@@ -2504,7 +2505,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ FUSS (Le.pApP) ═══ -->
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet</p>
-  <p>Le.pApP · GU-Team-Tool 8.0.2 Werkstatt · © 2026 P. Weins (w1pet)</p>
+  <p>Le.pApP · GU-Team-Tool 8.0.3 Werkstatt · © 2026 P. Weins (w1pet)</p>
   <p>Alle Eingaben bleiben im Speicher dieses Browsers. Das Tool sendet nichts nach außen, solange keine SharePoint-Synchronisation eingerichtet ist. Für Schüler*innen nur Kürzel verwenden.</p>
   <details>
     <summary>Datenschutz und Löschen</summary>
@@ -3258,6 +3259,9 @@ function toggleSJW(){
 
 function doSJW(mode){
   const [y1,y2]=S.schuljahr.split('/');
+  const ziel=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
+  if(!confirm(`Wirklich zum Schuljahr ${ziel} wechseln?\n\nDie Haken der FPK-Checklisten werden gelöscht` + (mode==='advance' ? ' und alle Zuordnungen rücken einen Jahrgang hoch.' : '.') + `\nDer Wechsel lässt sich danach einmal rückgängig machen.`)) return;
+  try { localStorage.setItem('gu-sjw-backup', JSON.stringify({ schuljahr:S.schuljahr, assignments:S.assignments, fpk:S.fpk, at:Date.now() })); } catch(e){}
   S.schuljahr=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
   if(mode==='advance'){
     const old={...S.assignments};
@@ -3269,6 +3273,26 @@ function doSJW(mode){
   document.getElementById('sjw-confirm').classList.add('hidden');
   renderAll();
   alert(`Schuljahr gewechselt zu ${S.schuljahr}. FPK-Checklisten wurden zurückgesetzt.`);
+}
+
+function undoSJW(){
+  let b=null;
+  try { b=JSON.parse(localStorage.getItem('gu-sjw-backup')||'null'); } catch(e){}
+  if(!b) return;
+  if(!confirm(`Schuljahreswechsel rückgängig machen?\n\nDas Schuljahr wird wieder ${b.schuljahr}, Zuordnungen und FPK-Haken werden wie vor dem Wechsel.`)) return;
+  S.schuljahr=b.schuljahr;
+  S.assignments=b.assignments||S.assignments;
+  S.fpk=b.fpk||{1:{},2:{}};
+  saveFPK(1); saveFPK(2); saveSchulj(); saveTeam();
+  try { localStorage.removeItem('gu-sjw-backup'); } catch(e){}
+  renderAll();
+}
+function renderSJWUndo(){
+  const el=document.getElementById('sjw-undo');
+  if(!el) return;
+  let b=null;
+  try { b=JSON.parse(localStorage.getItem('gu-sjw-backup')||'null'); } catch(e){}
+  el.innerHTML = b ? `<button class="btn-secondary" style="margin-top:var(--a1)" onclick="undoSJW()">Letzten Wechsel rückgängig machen (zurück zu ${calEsc(b.schuljahr)})</button>` : '';
 }
 
 // ═══════════════════════════════════════════════════════
@@ -4637,15 +4661,102 @@ function renderDringendeAufgaben() {
     (relevant.length > shown.length ? `<div style="margin-top:var(--a1);font-size:var(--s0);color:var(--ink-2);font-style:italic;text-align:center">… und ${relevant.length-shown.length} weitere Frist${relevant.length-shown.length===1?'':'en'} in den nächsten 30 Tagen</div>` : '');
 }
 
-// NRW-Ferien (Eckdaten — sollten ggf. jährlich gepflegt werden)
+// NRW-Ferien nach Ferienordnung NRW (BASS 12-61 Nr. 1), erster bis letzter Ferientag.
+// Ab Sommer 2028 hier ergänzen.
 const NRW_FERIEN = [
-  { start:'2025-10-06', end:'2025-10-17', label:'Herbstferien' },
-  { start:'2025-12-22', end:'2026-01-06', label:'Weihnachten' },
-  { start:'2026-02-16', end:'2026-02-20', label:'Karneval' },
-  { start:'2026-03-23', end:'2026-04-11', label:'Osterferien' },
-  { start:'2026-05-26', end:'2026-05-26', label:'Pfingsten' },
-  { start:'2026-06-27', end:'2026-08-09', label:'Sommerferien' }
+  { start:'2025-07-14', end:'2025-08-26', label:'Sommerferien' },
+  { start:'2025-10-13', end:'2025-10-25', label:'Herbstferien' },
+  { start:'2025-12-22', end:'2026-01-06', label:'Weihnachtsferien' },
+  { start:'2026-03-30', end:'2026-04-11', label:'Osterferien' },
+  { start:'2026-05-26', end:'2026-05-26', label:'Pfingstferien' },
+  { start:'2026-07-20', end:'2026-09-01', label:'Sommerferien' },
+  { start:'2026-10-17', end:'2026-10-31', label:'Herbstferien' },
+  { start:'2026-12-23', end:'2027-01-06', label:'Weihnachtsferien' },
+  { start:'2027-03-22', end:'2027-04-03', label:'Osterferien' },
+  { start:'2027-05-18', end:'2027-05-18', label:'Pfingstferien' },
+  { start:'2027-07-19', end:'2027-08-31', label:'Sommerferien' },
+  { start:'2027-10-23', end:'2027-11-06', label:'Herbstferien' },
+  { start:'2027-12-24', end:'2028-01-08', label:'Weihnachtsferien' },
+  { start:'2028-04-10', end:'2028-04-22', label:'Osterferien' },
+  { start:'2028-07-10', end:'2028-08-22', label:'Sommerferien' }
 ];
+
+// 8.0.3: Jahreskalender aus dem Schuljahr bauen
+function calEsc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]); }
+function calTag(d){ return String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.'; }
+function calIso(iso){ const m = iso.split('-'); return new Date(+m[0], +m[1]-1, +m[2]); }
+function renderKalender(){
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  const sj = S.schuljahr || '2026/27';
+  const y1 = parseInt(sj.split('/')[0], 10);
+  const lead = document.getElementById('cal-lead');
+  if (lead) lead.textContent = 'Schuljahr ' + sj + ': Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.';
+  const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const WT = ['So.','Mo.','Di.','Mi.','Do.','Fr.','Sa.'];
+  const ALLG = {
+    9:[['blue','Vorbereitung FPK I'],['amber','FP-Bestandsaufnahme']],
+    11:[['amber','FP-Fortschreibungen'],['blue','Elternabende']],
+    12:[['amber','Zeugniskonferenzen']],
+    1:[['amber','FP-Überprüfung']],
+    2:[['green','Halbjahreszeugnisse'],['red','AO-SF-Fristen']],
+    3:[['blue','Vorbereitung FPK II']],
+    5:[['blue','Lernstandserhebung'],['amber','FP Jg. 9 fällig']],
+    6:[['amber','Diagnoseblock Jg. 5'],['red','Zeugniskonferenzen']],
+    7:[['green','Jahresabschluss']]
+  };
+  const sjStart = new Date(y1, 7, 1), sjEnde = new Date(y1+1, 6, 31);
+  // Schulstart: erster Werktag nach den Sommerferien, die im Jahr y1 enden
+  let schulstart = null;
+  NRW_FERIEN.forEach(f => {
+    if (f.label === 'Sommerferien' && f.end.startsWith(String(y1))) {
+      const d = calIso(f.end); d.setDate(d.getDate()+1);
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate()+1);
+      schulstart = d;
+    }
+  });
+  const fpk = [1,2].map(n => ({ n, d: fpkDateAsDate(n) }));
+  let html = '';
+  for (let i = 0; i < 12; i++) {
+    const y = i < 5 ? y1 : y1+1, m = (7 + i) % 12;
+    const mStart = new Date(y, m, 1), mEnde = new Date(y, m+1, 0);
+    const key = y + '-' + String(m+1).padStart(2,'0');
+    const ein = [];
+    let ferien = false, fpkKopf = '';
+    NRW_FERIEN.forEach(f => {
+      const s0 = calIso(f.start), e0 = calIso(f.end);
+      if (e0 < mStart || s0 > mEnde) return;
+      ferien = true;
+      let t;
+      if (f.start === f.end) t = f.label + ' ' + calTag(s0);
+      else if (s0 >= mStart && e0 <= mEnde) t = f.label + ' ' + calTag(s0) + '–' + calTag(e0);
+      else if (s0 >= mStart) t = f.label + ' ab ' + calTag(s0);
+      else if (e0 <= mEnde) t = f.label + ' bis ' + calTag(e0);
+      else t = f.label;
+      ein.push(['gray', t]);
+    });
+    if (schulstart && schulstart.getFullYear() === y && schulstart.getMonth() === m) { ein.push(['green','Schulstart ' + calTag(schulstart)]); ein.push(['blue','Team-Kick-off']); }
+    fpk.forEach(f => {
+      if (f.d.getFullYear() === y && f.d.getMonth() === m) {
+        const nm = f.n === 1 ? 'FPK I' : 'FPK II';
+        fpkKopf += ' · ' + nm;
+        ein.push(['fpk', nm + ' · ' + calTag(f.d) + ' ' + WT[f.d.getDay()] + ' 5. Std.']);
+      }
+    });
+    (ALLG[m+1] || []).forEach(x => ein.push(x));
+    const cls = 'cal-month' + (fpkKopf ? ' has-fpk' : '') + (ferien ? ' school-break' : '');
+    html += '<div class="' + cls + '" data-month="' + key + '"><div class="cal-mhead">' + MON[m] + ' ' + y + fpkKopf + '</div><div class="cal-mbody">' +
+      ein.map(x => '<span class="ce ce-' + x[0] + '">' + calEsc(x[1]) + '</span>').join('') + '</div></div>';
+  }
+  grid.innerHTML = html;
+  const hw = document.getElementById('cal-hinweis');
+  if (hw) {
+    const fehlt = fpk.filter(f => f.d < sjStart || f.d > sjEnde).map(f => f.n === 1 ? 'FPK I' : 'FPK II');
+    hw.innerHTML = fehlt.length
+      ? '<div class="cloud-status" style="margin-bottom:var(--a1)"><span class="lbl">Hinweis:</span><span class="val">' + fehlt.join(' und ') + ' ' + (fehlt.length > 1 ? 'liegen' : 'liegt') + ' nicht im Schuljahr ' + calEsc(sj) + '. Neue Termine unter Einstellungen → FPK-Termine eintragen.</span></div>'
+      : '';
+  }
+}
 
 // Halbjahres-Zeitleiste: 26 Wochen ab heute
 function renderHalbjahrTimeline() {
@@ -4827,6 +4938,8 @@ function renderAll(){
   renderSettings();
   renderActivity();
   renderActiveAvatars();
+  renderKalender();
+  renderSJWUndo();
   applyCurrentMonth();
   if (typeof updateDashboardStats === 'function') updateDashboardStats();
   renderFPKCards();
