@@ -3,9 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Le.pApP · GU-Team 8.0.3</title>
+<title>Le.pApP · GU-Team 8.0.4</title>
 
 <!-- ════════════════════════════════════════════════════════════════
+     8.0.4 Werkstatt — Rückfragen auf der Seite (18.12.2026)
+     ────────────────────────────────────────────────────────────────
+       · alle Browser-Dialoge (alert, confirm, prompt) durch eigene
+         Abfragen auf der Seite ersetzt; Teams unterdrückt die
+         Browser-Dialoge im Website-Reiter, dort brach z. B. der
+         JSON-Import ohne Meldung ab
+     ════════════════════════════════════════════════════════════════
+
      8.0.3 Werkstatt — Kalender folgt dem Schuljahr (17.12.2026)
      ────────────────────────────────────────────────────────────────
        · Jahreskalender wird aus dem eingestellten Schuljahr gebaut
@@ -2211,6 +2219,17 @@ b,strong,th{font-weight:500}
 /* Kleine Nachbesserungen */
 #jp-grid{display:grid;gap:var(--a1)}
 .hj-today::before{left:0;transform:none;border-radius:0 0 4px 0}
+/* 8.0.4 · Rückfragen auf der Seite */
+.ui-dlg-bg{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:var(--a2);
+  background:rgba(237,232,223,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ui-dlg{background:var(--papier,#F4EEE2);border:1px solid var(--line,#D5CCBA);border-radius:22px;max-width:30rem;width:100%;
+  padding:var(--a3,1.625rem);box-shadow:0 30px 80px -30px rgba(60,55,45,.45);font-family:var(--ff-sans)}
+.ui-dlg p{margin:0 0 var(--a2,1rem);font-size:1rem;line-height:1.5;color:var(--ink,#2B2A28);white-space:pre-wrap}
+.ui-dlg input{width:100%;box-sizing:border-box;border:1px solid var(--line,#D5CCBA);border-radius:10px;padding:8px 12px;font:inherit;font-size:1rem;margin:0 0 var(--a2,1rem);background:#fff;color:var(--ink,#2B2A28)}
+.ui-dlg-ft{display:flex;gap:var(--a1,.625rem);justify-content:flex-end;flex-wrap:wrap}
+.ui-dlg-ft button{border-radius:999px;padding:7px 18px;font:inherit;font-size:.9375rem;cursor:pointer;border:1px solid var(--line,#D5CCBA);background:var(--k1,#F6F2EA);color:var(--ink,#2B2A28)}
+.ui-dlg-ft button.ok{background:var(--payne,#2F3B45);border-color:var(--payne,#2F3B45);color:var(--papier,#F4EEE2)}
+.ui-dlg-ft button:focus-visible{outline:3px solid var(--krapp,#7A2E26);outline-offset:3px}
 </style>
 
 </head>
@@ -2222,7 +2241,7 @@ b,strong,th{font-weight:500}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Bereiche des GU-Team-Tools">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.0.3 Werkstatt</small></div>
+    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.0.4 Werkstatt</small></div>
   </div>
   <nav class="kg-nav" aria-label="Ansichten">
     <button class="nav-tab active" data-tab="dashboard" aria-current="page" onclick="showTab('dashboard',this)">Übersicht</button>
@@ -2250,7 +2269,7 @@ b,strong,th{font-weight:500}
 <div id="tab-dashboard" class="content">
   <div class="kg-phi">
     <header class="kg-kopf kg-feld">
-      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
       <h1 class="kg-title">Das GU-Team auf einen Blick</h1>
       <p class="kg-lead" id="kopf-lead">—</p>
     </header>
@@ -2344,7 +2363,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRGÄNGE ═══ -->
 <div id="tab-jahrgaenge" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Jahrgänge 5–10</h1>
     <p class="kg-lead">Wer in welchem Jahrgang arbeitet, welche Förderschwerpunkte dort liegen und was die Schülerverwaltung meldet.</p>
   </header>
@@ -2358,7 +2377,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ CHECKLISTE ═══ -->
 <div id="tab-checkliste" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Förderplankonferenz vorbereiten</h1>
     <p class="kg-lead">Fünf Phasen von vier Wochen vorher bis eine Woche danach. Jedes Häkchen zeigt, wer es gesetzt hat und wann.</p>
   </header>
@@ -2375,7 +2394,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRESPLANUNG ═══ -->
 <div id="tab-jahresplanung" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Jahresplanung <span class="sj" id="jp-sj-label">2025/26</span></h1>
     <p class="kg-lead">Standard-Vorschläge fürs Schuljahr. Was wann, von wem und welche zusätzlichen Aufgaben aufgenommen werden, entscheidet das GU-Team gemeinsam.</p>
     <div class="kg-kopf-zeile">
@@ -2389,7 +2408,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ TEAMSITZUNGEN ═══ -->
 <div id="tab-sitzungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Teamsitzungen <span class="sj" id="stz-sj-label">2025/26</span></h1>
     <p class="kg-lead">Donnerstags in der 5. Stunde (11:55–12:45), außer in Ferien und an Feiertagen. Anwesenheit per Klick auf das Kürzel, Tagesordnungspunkte aus dem Themenspeicher.</p>
   </header>
@@ -2404,7 +2423,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ KALENDER ═══ -->
 <div id="tab-kalender" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Jahreskalender</h1>
     <p class="kg-lead" id="cal-lead">Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
   </header>
@@ -2416,7 +2435,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ EINSTELLUNGEN ═══ -->
 <div id="tab-einstellungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.3 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
     <h1 class="kg-title">Einstellungen</h1>
     <p class="kg-lead">Team, Jahrgangs-Zuordnungen, Termine der Förderplankonferenzen, Schuljahreswechsel und Synchronisation.</p>
   </header>
@@ -2505,7 +2524,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ FUSS (Le.pApP) ═══ -->
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet</p>
-  <p>Le.pApP · GU-Team-Tool 8.0.3 Werkstatt · © 2026 P. Weins (w1pet)</p>
+  <p>Le.pApP · GU-Team-Tool 8.0.4 Werkstatt · © 2026 P. Weins (w1pet)</p>
   <p>Alle Eingaben bleiben im Speicher dieses Browsers. Das Tool sendet nichts nach außen, solange keine SharePoint-Synchronisation eingerichtet ist. Für Schüler*innen nur Kürzel verwenden.</p>
   <details>
     <summary>Datenschutz und Löschen</summary>
@@ -2551,6 +2570,37 @@ b,strong,th{font-weight:500}
 <div class="toast" id="toast"></div>
 
 <script>
+/* 8.0.4: Rückfragen auf der Seite statt alert/confirm/prompt.
+   Teams unterdrückt Browser-Dialoge im Website-Reiter. */
+function uiDialog(msg, mode, def){
+  return new Promise(function(resolve){
+    var bg=document.createElement('div'); bg.className='ui-dlg-bg';
+    var box=document.createElement('div'); box.className='ui-dlg'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+    var p=document.createElement('p'); p.textContent=String(msg); box.appendChild(p);
+    var inp=null;
+    if(mode==='prompt'){ inp=document.createElement('input'); inp.type='text'; inp.value=(def==null?'':String(def)); box.appendChild(inp); }
+    var ft=document.createElement('div'); ft.className='ui-dlg-ft';
+    var no=null;
+    if(mode!=='alert'){ no=document.createElement('button'); no.type='button'; no.textContent='Abbrechen'; ft.appendChild(no); }
+    var ok=document.createElement('button'); ok.type='button'; ok.className='ok'; ok.textContent='OK'; ft.appendChild(ok);
+    box.appendChild(ft); bg.appendChild(box); document.body.appendChild(bg);
+    var vorher=document.activeElement;
+    function fertig(v){ document.removeEventListener('keydown',taste,true); bg.remove(); try{vorher&&vorher.focus&&vorher.focus();}catch(e){} resolve(v); }
+    function ja(){ fertig(mode==='prompt'?inp.value:(mode==='confirm'?true:undefined)); }
+    function nein(){ fertig(mode==='prompt'?null:(mode==='confirm'?false:undefined)); }
+    function taste(e){
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();nein();}
+      else if(e.key==='Enter'&&(document.activeElement===inp||document.activeElement===ok)){e.preventDefault();e.stopPropagation();ja();}
+    }
+    ok.onclick=ja; if(no)no.onclick=nein;
+    document.addEventListener('keydown',taste,true);
+    setTimeout(function(){ (inp||ok).focus(); if(inp)inp.select(); },0);
+  });
+}
+function uiAlert(msg){ return uiDialog(msg,'alert'); }
+function uiConfirm(msg){ return uiDialog(msg,'confirm'); }
+function uiPrompt(msg,def){ return uiDialog(msg,'prompt',def); }
+
 // ═══════════════════════════════════════════════════════
 // STATE
 // ═══════════════════════════════════════════════════════
@@ -3118,8 +3168,8 @@ function toggleTask(pid,idx){
   saveActivity();
   renderChecklist();
 }
-function resetFPK(){
-  if(!confirm('Alle Häkchen dieser FPK-Vorbereitung zurücksetzen?')) return;
+async function resetFPK(){
+  if(!await uiConfirm('Alle Häkchen dieser FPK-Vorbereitung zurücksetzen?')) return;
   S.fpk[curFPK]={};
   S.fpkMeta[curFPK]={};
   logActivity('edit','hat die ' + (curFPK===1?'FPK I':'FPK II') + '-Checkliste zurückgesetzt','');
@@ -3162,8 +3212,8 @@ function saveNote(pid, idx) {
   spToast(text ? 'Notiz gespeichert' : 'Notiz entfernt', 'success');
   renderChecklist();
 }
-function clearNote(pid, idx) {
-  if (!confirm('Notiz wirklich entfernen?')) return;
+async function clearNote(pid, idx) {
+  if (!await uiConfirm('Notiz wirklich entfernen?')) return;
   const k = pid+'-'+idx;
   if (S.fpkMeta[curFPK] && S.fpkMeta[curFPK][k]) {
     S.fpkMeta[curFPK][k].note = '';
@@ -3257,10 +3307,10 @@ function toggleSJW(){
   } else { box.classList.add('hidden'); }
 }
 
-function doSJW(mode){
+async function doSJW(mode){
   const [y1,y2]=S.schuljahr.split('/');
   const ziel=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
-  if(!confirm(`Wirklich zum Schuljahr ${ziel} wechseln?\n\nDie Haken der FPK-Checklisten werden gelöscht` + (mode==='advance' ? ' und alle Zuordnungen rücken einen Jahrgang hoch.' : '.') + `\nDer Wechsel lässt sich danach einmal rückgängig machen.`)) return;
+  if(!await uiConfirm(`Wirklich zum Schuljahr ${ziel} wechseln?\n\nDie Haken der FPK-Checklisten werden gelöscht` + (mode==='advance' ? ' und alle Zuordnungen rücken einen Jahrgang hoch.' : '.') + `\nDer Wechsel lässt sich danach einmal rückgängig machen.`)) return;
   try { localStorage.setItem('gu-sjw-backup', JSON.stringify({ schuljahr:S.schuljahr, assignments:S.assignments, fpk:S.fpk, at:Date.now() })); } catch(e){}
   S.schuljahr=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
   if(mode==='advance'){
@@ -3272,14 +3322,14 @@ function doSJW(mode){
   S.sjwOpen=false;
   document.getElementById('sjw-confirm').classList.add('hidden');
   renderAll();
-  alert(`Schuljahr gewechselt zu ${S.schuljahr}. FPK-Checklisten wurden zurückgesetzt.`);
+  uiAlert(`Schuljahr gewechselt zu ${S.schuljahr}. FPK-Checklisten wurden zurückgesetzt.`);
 }
 
-function undoSJW(){
+async function undoSJW(){
   let b=null;
   try { b=JSON.parse(localStorage.getItem('gu-sjw-backup')||'null'); } catch(e){}
   if(!b) return;
-  if(!confirm(`Schuljahreswechsel rückgängig machen?\n\nDas Schuljahr wird wieder ${b.schuljahr}, Zuordnungen und FPK-Haken werden wie vor dem Wechsel.`)) return;
+  if(!await uiConfirm(`Schuljahreswechsel rückgängig machen?\n\nDas Schuljahr wird wieder ${b.schuljahr}, Zuordnungen und FPK-Haken werden wie vor dem Wechsel.`)) return;
   S.schuljahr=b.schuljahr;
   S.assignments=b.assignments||S.assignments;
   S.fpk=b.fpk||{1:{},2:{}};
@@ -3429,7 +3479,7 @@ function saveMember(){
   const ci=getSelectedColor();
   const sn=(document.getElementById('fm-sn')||{value:''}).value.trim();
   const ciManuell=document.getElementById('color-picker').dataset.manuell==='1';
-  if(!name){alert('Bitte einen Namen eintragen.');return;}
+  if(!name){uiAlert('Bitte einen Namen eintragen.');return;}
   // Kürzel darf leer bleiben — dann aus dem Namen ableiten
   // ("M. Klein" → MK, "Maria" → MA). Bei Kollision durchnummerieren.
   if(!initials){
@@ -3461,8 +3511,8 @@ function saveMember(){
   saveTeam(); saveActivity(); renderAll();
 }
 function cancelForm(){S.editingId=null;document.getElementById('member-form-wrap').innerHTML='';}
-function deleteMember(id){
-  if(!confirm('Teammitglied wirklich löschen?')) return;
+async function deleteMember(id){
+  if(!await uiConfirm('Teammitglied wirklich löschen?')) return;
   const m = getMember(id);
   S.members=S.members.filter(x=>x.id!==id);
   JGS.forEach(jg=>{if(S.assignments[jg]) S.assignments[jg]=S.assignments[jg].filter(x=>x!==id);});
@@ -3579,11 +3629,11 @@ function jpAddCustom(m) {
   renderJahresplanung();
 }
 
-function jpDeleteCustom(m, taskId) {
+async function jpDeleteCustom(m, taskId) {
   const o = jpEnsureMonth(m);
   const task = o.custom.find(t => t.id === taskId);
   if (!task) return;
-  if (!confirm('Aufgabe wirklich entfernen?\n\n„' + task.text + '"')) return;
+  if (!await uiConfirm('Aufgabe wirklich entfernen?\n\n„' + task.text + '"')) return;
   o.custom = o.custom.filter(t => t.id !== taskId);
   delete o.done[taskId];
   delete o.meta[taskId];
@@ -3593,10 +3643,10 @@ function jpDeleteCustom(m, taskId) {
   renderJahresplanung();
 }
 
-function jpHideStandard(m, taskId) {
+async function jpHideStandard(m, taskId) {
   const t = (JAHRESPLAN_STANDARD[m] || []).find(x => x.id === taskId);
   if (!t) return;
-  if (!confirm('Standard-Aufgabe ausblenden?\n\n„' + t.text + '"\n\nKann jederzeit wieder eingeblendet werden.')) return;
+  if (!await uiConfirm('Standard-Aufgabe ausblenden?\n\n„' + t.text + '"\n\nKann jederzeit wieder eingeblendet werden.')) return;
   const o = jpEnsureMonth(m);
   o.hidden[taskId] = true;
   delete o.done[taskId];
@@ -3614,9 +3664,9 @@ function jpUnhideAll(m) {
   renderJahresplanung();
 }
 
-function resetJahresplanung() {
+async function resetJahresplanung() {
   const monate = Object.keys(S.jahresplan || {}).length;
-  if (!confirm('Jahresplanung für ' + (S.schuljahr||'das Schuljahr') + ' zurücksetzen?\n\n' +
+  if (!await uiConfirm('Jahresplanung für ' + (S.schuljahr||'das Schuljahr') + ' zurücksetzen?\n\n' +
                'Alle Häkchen, Bearbeiter-Spuren und Custom-Aufgaben werden entfernt. ' +
                'Standard-Vorschläge bleiben erhalten und sind wieder leer.\n\n' +
                'Diese Aktion kann nicht rückgängig gemacht werden.')) return;
@@ -3885,13 +3935,13 @@ function stzMoveTop(sitzId, topId, dir) {
   else { const other = document.querySelector('[data-move="' + topId + '"][data-dir="' + (-dir) + '"]'); if (other) other.focus(); }
 }
 
-function stzDeleteTop(sitzId, topId) {
+async function stzDeleteTop(sitzId, topId) {
   const o = stzEnsure();
   const s = o.protokolle[sitzId];
   if (!s) return;
   const t = s.tops.find(x => x.id === topId);
   if (!t) return;
-  if (!confirm('TOP entfernen?\n\n„' + (t.titel||'(ohne Titel)') + '"')) return;
+  if (!await uiConfirm('TOP entfernen?\n\n„' + (t.titel||'(ohne Titel)') + '"')) return;
   s.tops = s.tops.filter(x => x.id !== topId);
   saveSitzungen();
   renderSitzungen();
@@ -3906,14 +3956,14 @@ function stzUpdateField(sitzId, field, value) {
   saveSitzungen();
 }
 
-function stzCompleteSitzung(sitzId) {
+async function stzCompleteSitzung(sitzId) {
   const o = stzEnsure();
   const s = o.protokolle[sitzId];
   if (!s) return;
   const anw = Object.values(s.anwesenheit||{}).filter(v=>v==='anw').length;
   const abw = Object.values(s.anwesenheit||{}).filter(v=>v==='abw').length;
   const exc = Object.values(s.anwesenheit||{}).filter(v=>v==='exc').length;
-  if (!confirm('Sitzung vom ' + stzFmtDate(s.datum) + ' abschließen?\n\n' +
+  if (!await uiConfirm('Sitzung vom ' + stzFmtDate(s.datum) + ' abschließen?\n\n' +
                anw + ' anwesend · ' + exc + ' entschuldigt · ' + abw + ' fehlend · ' +
                s.tops.length + ' TOPs\n\n' +
                'Sie wandert ins Archiv. Eine neue Sitzung für den nächsten freien Donnerstag wird vorgeschlagen.')) return;
@@ -3932,11 +3982,11 @@ function stzCompleteSitzung(sitzId) {
   spToast('Sitzung archiviert · neue Sitzung am ' + stzFmtDate(nextDate) + ' angelegt', 'success');
 }
 
-function stzReopenSitzung(sitzId) {
+async function stzReopenSitzung(sitzId) {
   const o = stzEnsure();
   const s = o.protokolle[sitzId];
   if (!s) return;
-  if (!confirm('Sitzung vom ' + stzFmtDate(s.datum) + ' wieder öffnen?')) return;
+  if (!await uiConfirm('Sitzung vom ' + stzFmtDate(s.datum) + ' wieder öffnen?')) return;
   s.status = 'planned';
   s.completedAt = null;
   saveSitzungen();
@@ -3965,11 +4015,11 @@ function stzAddThema() {
   renderSitzungen();
 }
 
-function stzDeleteThema(themaId) {
+async function stzDeleteThema(themaId) {
   const o = stzEnsure();
   const t = o.themenspeicher.find(x => x.id === themaId);
   if (!t) return;
-  if (!confirm('Thema entfernen?\n\n„' + t.text + '"')) return;
+  if (!await uiConfirm('Thema entfernen?\n\n„' + t.text + '"')) return;
   o.themenspeicher = o.themenspeicher.filter(x => x.id !== themaId);
   saveSitzungen();
   renderSitzungen();
@@ -3998,17 +4048,17 @@ function stzThemaToTOP(themaId) {
 }
 
 // Thema in Jahresplanung übernehmen — fragt nach Monat
-function stzThemaToJahresplan(themaId) {
+async function stzThemaToJahresplan(themaId) {
   const o = stzEnsure();
   const t = o.themenspeicher.find(x => x.id === themaId);
   if (!t) return;
-  const monthInput = prompt('In welchen Monat der Jahresplanung übernehmen?\n\n' +
+  const monthInput = await uiPrompt('In welchen Monat der Jahresplanung übernehmen?\n\n' +
                             '01 = Januar · 02 = Februar · … · 12 = Dezember\n\n' +
                             'Aktueller Monat: ' + String(new Date().getMonth()+1).padStart(2,'0'),
                             String(new Date().getMonth()+1).padStart(2,'0'));
   if (!monthInput) return;
   const m = monthInput.trim().padStart(2,'0');
-  if (!JP_MONTH_NAMES[m]) { alert('Ungültiger Monat: „' + monthInput + '"'); return; }
+  if (!JP_MONTH_NAMES[m]) { uiAlert('Ungültiger Monat: „' + monthInput + '"'); return; }
   const jpMonth = jpEnsureMonth(m);
   const newId = 'c-' + m + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
   jpMonth.custom.push({ id:newId, text:t.text });
@@ -4321,11 +4371,11 @@ function ipAddArtikel() {
   }, 30);
 }
 
-function ipDelete(id) {
+async function ipDelete(id) {
   const o = ipEnsure();
   const a = o.artikel.find(x => x.id === id);
   if (!a) return;
-  if (!confirm('Wunsch entfernen?\n\n„' + (a.bezeichnung || '(ohne Bezeichnung)') + '"')) return;
+  if (!await uiConfirm('Wunsch entfernen?\n\n„' + (a.bezeichnung || '(ohne Bezeichnung)') + '"')) return;
   o.artikel = o.artikel.filter(x => x.id !== id);
   logActivity('del', 'hat einen Wunsch in der Inklusionspauschale entfernt', a.bezeichnung || '');
   updatePresence();
@@ -4353,7 +4403,7 @@ function ipUpdate(id, field, value) {
 }
 
 // Status-Pipeline-Klick: setzt das jeweilige Datum auf heute (oder leert es bei zweitem Klick)
-function ipToggleStatus(id, stufe) {
+async function ipToggleStatus(id, stufe) {
   const o = ipEnsure();
   const a = o.artikel.find(x => x.id === id);
   if (!a) return;
@@ -4362,16 +4412,16 @@ function ipToggleStatus(id, stufe) {
   if (stufe === 'bezahlt') {
     // Spezialfall: für "bezahlt" den Endpreis verwenden, sonst den Gesamtpreis vorschlagen
     if (a.preisBezahlt !== null && a.preisBezahlt !== undefined && a.preisBezahlt !== '') {
-      if (confirm('Eintrag „bezahlt" wieder zurücknehmen?')) {
+      if (await uiConfirm('Eintrag „bezahlt" wieder zurücknehmen?')) {
         a.preisBezahlt = null;
         logActivity('edit', 'hat „bezahlt"-Status für „' + (a.bezeichnung||'') + '" zurückgenommen', '');
       }
     } else {
       const vorschlag = (a.einzelpreis * a.anzahl).toFixed(2);
-      const eingabe = prompt('Bezahlter Endpreis in €?\n\nVorgeschlagen (Einzelpreis × Anzahl): ' + vorschlag.replace('.',','), vorschlag.replace('.',','));
+      const eingabe = await uiPrompt('Bezahlter Endpreis in €?\n\nVorgeschlagen (Einzelpreis × Anzahl): ' + vorschlag.replace('.',','), vorschlag.replace('.',','));
       if (eingabe === null) return;
       const preis = parseFloat(eingabe.replace(',','.'));
-      if (isNaN(preis) || preis < 0) { alert('Ungültiger Betrag.'); return; }
+      if (isNaN(preis) || preis < 0) { uiAlert('Ungültiger Betrag.'); return; }
       a.preisBezahlt = preis;
       logActivity('check', 'hat „' + (a.bezeichnung||'') + '" als bezahlt eingetragen (' + ipFmtEur(preis) + ')', '');
     }
@@ -4384,7 +4434,7 @@ function ipToggleStatus(id, stufe) {
   if (!field) return;
   const today = new Date().toISOString().slice(0,10);
   if (a[field]) {
-    if (confirm('Datum für „' + labelMap[stufe] + '" zurücksetzen?')) {
+    if (await uiConfirm('Datum für „' + labelMap[stufe] + '" zurücksetzen?')) {
       a[field] = '';
     } else return;
   } else {
@@ -4922,8 +4972,8 @@ function kgScharf() {
   });
 }
 
-function guAllesLoeschen() {
-  if (!confirm('Alle Daten des GU-Team-Tools in diesem Browser löschen?\n\nTeam, Zuordnungen, Häkchen, Notizen, Protokolle, Jahresplanung und Inklusionspauschale gehen verloren. Die Schülerverwaltung bleibt unberührt.\n\nDas lässt sich nicht rückgängig machen.')) return;
+async function guAllesLoeschen() {
+  if (!await uiConfirm('Alle Daten des GU-Team-Tools in diesem Browser löschen?\n\nTeam, Zuordnungen, Häkchen, Notizen, Protokolle, Jahresplanung und Inklusionspauschale gehen verloren. Die Schülerverwaltung bleibt unberührt.\n\nDas lässt sich nicht rückgängig machen.')) return;
   try {
     Object.keys(localStorage).filter(k => k.indexOf('gu-') === 0 || k === 'KUGESA_GU_SP_CONFIG_v1')
       .forEach(k => localStorage.removeItem(k));
@@ -4995,7 +5045,7 @@ function syncFromSV() {
   try {
     const raw = localStorage.getItem(SV_KEY);
     if (!raw) {
-      alert('Keine Schülerverwaltungs-Daten gefunden.\n\nBitte stellen Sie sicher, dass die AO-SF Schülerverwaltung im selben Browser geöffnet und mit Daten befüllt wurde.');
+      uiAlert('Keine Schülerverwaltungs-Daten gefunden.\n\nBitte stellen Sie sicher, dass die AO-SF Schülerverwaltung im selben Browser geöffnet und mit Daten befüllt wurde.');
       return;
     }
     const aosf = JSON.parse(raw);
@@ -5010,7 +5060,7 @@ function syncFromSV() {
     const n = document.getElementById('jg-sv-notice');
     if(n) n.style.display='block';
   } catch(e) {
-    alert('Fehler beim Einlesen: ' + e.message);
+    uiAlert('Fehler beim Einlesen: ' + e.message);
   }
 }
 
@@ -5293,7 +5343,7 @@ function importAggregiert(evt) {
     try {
       const payload = JSON.parse(e.target.result);
       if (payload.typ !== 'gu-aggregiert') {
-        alert('Ungültige Datei.\nBitte die JSON aus dem Aggregiert-Export-Button der Schülerverwaltung verwenden.');
+        uiAlert('Ungültige Datei.\nBitte die JSON aus dem Aggregiert-Export-Button der Schülerverwaltung verwenden.');
         return;
       }
       svData = buildSVDataFromPayload(payload);
@@ -5308,7 +5358,7 @@ function importAggregiert(evt) {
       if(n) n.style.display = 'block';
       evt.target.value = '';
     } catch(err) {
-      alert('Fehler beim Lesen der JSON-Datei: ' + err.message);
+      uiAlert('Fehler beim Lesen der JSON-Datei: ' + err.message);
     }
   };
   reader.readAsText(file);
@@ -5873,25 +5923,25 @@ function spImportLocalState(evt) {
   const f = evt.target.files[0];
   if (!f) return;
   const r = new FileReader();
-  r.onload = e => {
+  r.onload = async e => {
     try {
       const p = JSON.parse(e.target.result);
-      if (p.schema !== 'gu-team-state') { alert('Ungültige JSON.'); return; }
-      if (!confirm('Aktueller Stand wird vollständig überschrieben. Fortfahren?')) return;
+      if (p.schema !== 'gu-team-state') { uiAlert('Ungültige JSON.'); return; }
+      if (!await uiConfirm('Aktueller Stand wird vollständig überschrieben. Fortfahren?')) return;
       spApplySnapshot(p);
       if (typeof renderAll === 'function') renderAll();
       spToast('Stand wiederhergestellt', 'success');
       // Wenn Cloud aktiv: hochladen
       if (SP.inTeams && SP.cfg) spPushState();
-    } catch(err) { alert('Fehler: ' + err.message); }
+    } catch(err) { uiAlert('Fehler: ' + err.message); }
     evt.target.value = '';
   };
   r.readAsText(f);
 }
 
 // ─── 13) Verbindung trennen ─────────────────────────────────────
-function spDisconnect() {
-  if (!confirm('SharePoint-Verbindung trennen? Daten bleiben lokal erhalten, weitere Änderungen werden aber nicht mehr team-übergreifend synchronisiert.')) return;
+async function spDisconnect() {
+  if (!await uiConfirm('SharePoint-Verbindung trennen? Daten bleiben lokal erhalten, weitere Änderungen werden aber nicht mehr team-übergreifend synchronisiert.')) return;
   spClearCfg();
   if (SP.refreshTimer) clearInterval(SP.refreshTimer);
   spSetStatus('local', 'Verbindung getrennt');
@@ -6130,10 +6180,10 @@ async function spWizardSiteTest() {
   }
 }
 
-function spWizardFileNext() {
+async function spWizardFileNext() {
   const fp = document.getElementById('wiz-file').value.trim();
-  if (!fp) { alert('Bitte einen Dateipfad angeben.'); return; }
-  if (!fp.endsWith('.json')) { if (!confirm('Pfad endet nicht auf .json — trotzdem fortfahren?')) return; }
+  if (!fp) { uiAlert('Bitte einen Dateipfad angeben.'); return; }
+  if (!fp.endsWith('.json')) { if (!await uiConfirm('Pfad endet nicht auf .json — trotzdem fortfahren?')) return; }
   WIZ.draft.filePath = fp.replace(/^\/+/,'');
   spWizardNext();
 }

@@ -4,7 +4,7 @@ Arbeitswerkzeug für das Team Gemeinsames Lernen (GU-Team) der Kupferstädter Ge
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 17.12.2026 · Version 8.0.3
+Stand dieser Notiz: 17.12.2026 · Version 8.0.4
 
 ---
 
