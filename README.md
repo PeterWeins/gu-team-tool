@@ -4,7 +4,7 @@ Arbeitswerkzeug für das Team Gemeinsames Lernen (GU-Team) der Kupferstädter Ge
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 19.12.2026 · Version 8.1.1
+Stand dieser Notiz: 19.12.2026 · Version 8.1.2
 
 ---
 
@@ -41,7 +41,18 @@ In den **Einstellungen** des Tools, Abschnitt **Cloud-Synchronisation**:
 - **Lokalen Stand als JSON exportieren** speichert alles in einer Datei.
 - **JSON importieren** lädt so eine Datei wieder ein.
 
-Empfehlung für das Team: Eine Person führt den Stand. Sie exportiert ihn nach jeder Sitzung und legt die Datei in Teams unter „Dateien“ ab. Die anderen importieren sie bei Bedarf.
+Der Gesamtstand heißt `GU-Team-Stand_JJJJ-MM-TT_HHMM_KÜRZEL.json` und liegt im Ordner **GU-Team**. Beim Import zeigt das Tool, von wann und von wem die Datei ist, und warnt, wenn sie älter ist als der letzte Stand im eigenen Browser.
+
+**Staffelstab für alle, die schreiben** (Peter Weins, Schulleitung, Vertretung, Protokollführung):
+
+1. Vorher die neueste Datei aus „GU-Team“ importieren.
+2. Änderungen machen.
+3. Exportieren und die Datei nach „GU-Team“ legen.
+4. Die ältere Datei nach „GU-Team/Archiv“ verschieben.
+
+In „GU-Team“ liegt so immer genau eine Datei. Alle anderen importieren nur.
+
+Tipp: In Safari unter Einstellungen → Allgemein → „Speicherort für Downloads“ die Option „Bei jedem Download nachfragen“ wählen, dann lässt sich direkt in den OneDrive-Ordner speichern.
 
 Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) exportieren.
 

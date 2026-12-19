@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Le.pApP · GU-Team 8.1.1</title>
+<title>Le.pApP · GU-Team 8.1.2</title>
 
 <!-- ════════════════════════════════════════════════════════════════
+     8.1.2 Werkstatt — Staffelstab (19.12.2026)
+     ────────────────────────────────────────────────────────────────
+       · Exportname GU-Team-Stand_JJJJ-MM-TT_HHMM_KÜRZEL.json: sortiert
+         sich selbst, zeigt den Absender, kein „-2“ mehr
+       · Import zeigt Stand und Absender der Datei und warnt, wenn sie
+         älter ist als der letzte Stand dieses Browsers
+         (gu-stand-zuletzt, gesetzt bei Export und Import)
+       · Import lässt sich nach „Abbrechen“ mit derselben Datei
+         wiederholen
+     ════════════════════════════════════════════════════════════════
+
      8.1.1 Werkstatt — „Wer bist du?“ (19.12.2026)
      ────────────────────────────────────────────────────────────────
        · ohne Teams-Anmeldung nahm das Tool bisher stillschweigend das
@@ -2276,7 +2287,7 @@ b,strong,th{font-weight:500}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Bereiche des GU-Team-Tools">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.1.1 Werkstatt</small></div>
+    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.1.2 Werkstatt</small></div>
   </div>
   <nav class="kg-nav" aria-label="Ansichten">
     <button class="nav-tab active" data-tab="dashboard" aria-current="page" onclick="showTab('dashboard',this)">Übersicht</button>
@@ -2305,7 +2316,7 @@ b,strong,th{font-weight:500}
 <div id="tab-dashboard" class="content">
   <div class="kg-phi">
     <header class="kg-kopf kg-feld">
-      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
       <h1 class="kg-title">Das GU-Team auf einen Blick</h1>
       <p class="kg-lead" id="kopf-lead">—</p>
     </header>
@@ -2399,7 +2410,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRGÄNGE ═══ -->
 <div id="tab-jahrgaenge" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Jahrgänge 5–10</h1>
     <p class="kg-lead">Wer in welchem Jahrgang arbeitet, welche Förderschwerpunkte dort liegen und was die Schülerverwaltung meldet.</p>
   </header>
@@ -2413,7 +2424,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ CHECKLISTE ═══ -->
 <div id="tab-checkliste" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Förderplankonferenz vorbereiten</h1>
     <p class="kg-lead">Fünf Phasen von vier Wochen vorher bis eine Woche danach. Jedes Häkchen zeigt, wer es gesetzt hat und wann.</p>
   </header>
@@ -2430,7 +2441,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRESPLANUNG ═══ -->
 <div id="tab-jahresplanung" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Jahresplanung <span class="sj" id="jp-sj-label">2025/26</span></h1>
     <p class="kg-lead">Standard-Vorschläge fürs Schuljahr. Was wann, von wem und welche zusätzlichen Aufgaben aufgenommen werden, entscheidet das GU-Team gemeinsam.</p>
     <div class="kg-kopf-zeile">
@@ -2444,7 +2455,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ TEAMSITZUNGEN ═══ -->
 <div id="tab-sitzungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Teamsitzungen <span class="sj" id="stz-sj-label">2025/26</span></h1>
     <p class="kg-lead">Donnerstags in der 5. Stunde (11:55–12:45), außer in Ferien und an Feiertagen. Anwesenheit per Klick auf das Kürzel, Tagesordnungspunkte aus dem Themenspeicher.</p>
   </header>
@@ -2459,7 +2470,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ KALENDER ═══ -->
 <div id="tab-kalender" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Jahreskalender</h1>
     <p class="kg-lead" id="cal-lead">Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
   </header>
@@ -2471,7 +2482,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ EINSTELLUNGEN ═══ -->
 <div id="tab-einstellungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.1 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1.2 Werkstatt</span></p>
     <h1 class="kg-title">Einstellungen</h1>
     <p class="kg-lead">Team, Jahrgangs-Zuordnungen, Termine der Förderplankonferenzen, Schuljahreswechsel und Synchronisation.</p>
   </header>
@@ -2560,7 +2571,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ FUSS (Le.pApP) ═══ -->
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet</p>
-  <p>Le.pApP · GU-Team-Tool 8.1.1 Werkstatt · © 2026 P. Weins (w1pet)</p>
+  <p>Le.pApP · GU-Team-Tool 8.1.2 Werkstatt · © 2026 P. Weins (w1pet)</p>
   <p>Alle Eingaben bleiben im Speicher dieses Browsers. Das Tool sendet nichts nach außen, solange keine SharePoint-Synchronisation eingerichtet ist. Für Schüler*innen nur Kürzel verwenden.</p>
   <details>
     <summary>Datenschutz und Löschen</summary>
@@ -6069,10 +6080,13 @@ function spExportLocalState() {
   const blob = new Blob([JSON.stringify(snap, null, 2)], { type:'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'gu-team-state_' + new Date().toISOString().slice(0,10) + '.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-  spToast('Backup heruntergeladen', 'success');
+  const d = new Date(), z = n => String(n).padStart(2,'0');
+  const kz = (ME.initials && ME.initials !== '?' ? ME.initials : 'NN').replace(/[^A-Za-zÄÖÜäöüß0-9]/g,'') || 'NN';
+  a.download = 'GU-Team-Stand_' + d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + z(d.getMinutes()) + '_' + kz + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  try { localStorage.setItem('gu-stand-zuletzt', JSON.stringify({ at: snap.savedAt, by: snap.savedByName || snap.savedBy || '' })); } catch(e){}
+  spToast('Stand gespeichert: ' + a.download, 'success');
 }
 function spImportLocalState(evt) {
   const f = evt.target.files[0];
@@ -6081,16 +6095,23 @@ function spImportLocalState(evt) {
   r.onload = async e => {
     try {
       const p = JSON.parse(e.target.result);
-      if (p.schema !== 'gu-team-state') { uiAlert('Ungültige JSON.'); return; }
+      if (p.schema !== 'gu-team-state') { uiAlert('Diese Datei ist kein GU-Team-Stand.'); return; }
+      const fmt = iso => { const d = new Date(iso); return isNaN(d) ? 'unbekannt' : d.toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}) + ', ' + d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}) + ' Uhr'; };
+      let kopf = 'Stand vom ' + fmt(p.savedAt) + (p.savedByName || p.savedBy ? '\ngespeichert von ' + (p.savedByName || p.savedBy) : '');
+      let zuletzt = null; try { zuletzt = JSON.parse(localStorage.getItem('gu-stand-zuletzt') || 'null'); } catch(e){}
+      if (zuletzt && zuletzt.at && p.savedAt && new Date(p.savedAt) < new Date(zuletzt.at)) {
+        kopf += '\n\nAchtung: Diese Datei ist älter als der letzte Stand in diesem Browser (' + fmt(zuletzt.at) + (zuletzt.by ? ', ' + zuletzt.by : '') + '). Gibt es eine neuere Datei im Ordner „GU-Team“?';
+      }
       const offenN = (typeof stzOffeneThemen === 'function') ? stzOffeneThemen().length : 0;
-      if (!(await uiConfirm('Aktueller Stand wird vollständig überschrieben. Fortfahren?' + (offenN ? '\n\nAchtung: ' + offenN + (offenN === 1 ? ' Thema ist' : ' Themen sind') + ' noch nicht eingereicht und ginge verloren. Vorher „Meine Themen einreichen“ nutzen.' : '')))) return;
+      if (!(await uiConfirm(kopf + '\n\nDer Stand in diesem Browser wird vollständig ersetzt. Fortfahren?' + (offenN ? '\n\nAchtung: ' + offenN + (offenN === 1 ? ' Thema ist' : ' Themen sind') + ' noch nicht eingereicht und ginge verloren. Vorher „Meine Themen einreichen“ nutzen.' : '')))) return;
       spApplySnapshot(p);
+      try { localStorage.setItem('gu-stand-zuletzt', JSON.stringify({ at: p.savedAt || new Date().toISOString(), by: p.savedByName || p.savedBy || '' })); } catch(e){}
       if (typeof renderAll === 'function') renderAll();
-      spToast('Stand wiederhergestellt', 'success');
+      spToast('Stand übernommen', 'success');
       // Wenn Cloud aktiv: hochladen
       if (SP.inTeams && SP.cfg) spPushState();
     } catch(err) { uiAlert('Fehler: ' + err.message); }
-    evt.target.value = '';
+    finally { evt.target.value = ''; }
   };
   r.readAsText(f);
 }
