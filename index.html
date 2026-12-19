@@ -3,9 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Le.pApP · GU-Team 8.0.4</title>
+<title>Le.pApP · GU-Team 8.1</title>
 
 <!-- ════════════════════════════════════════════════════════════════
+     8.1 Werkstatt — Themen einreichen (19.12.2026)
+     ────────────────────────────────────────────────────────────────
+       · neue Themen sind „noch nicht eingereicht“, bis man sie über
+         „Meine Themen einreichen“ als kleine Datei herunterlädt
+         (GU-Themen_Kürzel_Datum.json, Schema gu-themen)
+       · „Themen einlesen“ nimmt mehrere solche Dateien auf einmal und
+         fügt die Themen in den Themenspeicher ein; nichts wird
+         überschrieben, bekannte Themen werden übersprungen
+         (themenSeen merkt sich, was schon einmal da war, damit ein
+         auf die TO gesetztes Thema nicht wiederkommt)
+       · Import des Gesamtstands warnt vor nicht eingereichten Themen
+     ════════════════════════════════════════════════════════════════
+
      8.0.4 Werkstatt — Rückfragen auf der Seite (18.12.2026)
      ────────────────────────────────────────────────────────────────
        · alle Browser-Dialoge (alert, confirm, prompt) durch eigene
@@ -888,6 +901,11 @@ body::before{
 .stz-dsgvo-hint svg{width:13px;height:13px;flex-shrink:0;margin-top:0}
 
 /* Themenspeicher */
+.stz-einreichen{display:flex;gap:var(--a0);flex-wrap:wrap;align-items:center;padding:var(--a1) var(--a2);border-bottom:1px solid var(--line-soft);font-size:var(--s0);color:var(--ink-2)}
+.stz-einreichen button{border-radius:999px;padding:4px 14px;font:inherit;font-size:var(--s0);cursor:pointer;border:1px solid var(--line);background:var(--k1,#F6F2EA);color:var(--ink)}
+.stz-einreichen button.an{background:var(--krapp,#7A2E26);border-color:var(--krapp,#7A2E26);color:var(--papier,#F4EEE2)}
+.stz-einreichen .hilfe{flex-basis:100%;color:var(--ink-3);line-height:1.4}
+.stz-offen{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;border:1px solid var(--krapp,#7A2E26);color:var(--krapp,#7A2E26);font-size:11px;font-style:normal}
 .stz-themen-add{
   display:flex;gap:var(--a0);
   padding:var(--a1) var(--a2);
@@ -2241,7 +2259,7 @@ b,strong,th{font-weight:500}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Bereiche des GU-Team-Tools">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.0.4 Werkstatt</small></div>
+    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.1 Werkstatt</small></div>
   </div>
   <nav class="kg-nav" aria-label="Ansichten">
     <button class="nav-tab active" data-tab="dashboard" aria-current="page" onclick="showTab('dashboard',this)">Übersicht</button>
@@ -2269,7 +2287,7 @@ b,strong,th{font-weight:500}
 <div id="tab-dashboard" class="content">
   <div class="kg-phi">
     <header class="kg-kopf kg-feld">
-      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
       <h1 class="kg-title">Das GU-Team auf einen Blick</h1>
       <p class="kg-lead" id="kopf-lead">—</p>
     </header>
@@ -2363,7 +2381,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRGÄNGE ═══ -->
 <div id="tab-jahrgaenge" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Jahrgänge 5–10</h1>
     <p class="kg-lead">Wer in welchem Jahrgang arbeitet, welche Förderschwerpunkte dort liegen und was die Schülerverwaltung meldet.</p>
   </header>
@@ -2377,7 +2395,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ CHECKLISTE ═══ -->
 <div id="tab-checkliste" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Förderplankonferenz vorbereiten</h1>
     <p class="kg-lead">Fünf Phasen von vier Wochen vorher bis eine Woche danach. Jedes Häkchen zeigt, wer es gesetzt hat und wann.</p>
   </header>
@@ -2394,7 +2412,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ JAHRESPLANUNG ═══ -->
 <div id="tab-jahresplanung" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Jahresplanung <span class="sj" id="jp-sj-label">2025/26</span></h1>
     <p class="kg-lead">Standard-Vorschläge fürs Schuljahr. Was wann, von wem und welche zusätzlichen Aufgaben aufgenommen werden, entscheidet das GU-Team gemeinsam.</p>
     <div class="kg-kopf-zeile">
@@ -2408,7 +2426,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ TEAMSITZUNGEN ═══ -->
 <div id="tab-sitzungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Teamsitzungen <span class="sj" id="stz-sj-label">2025/26</span></h1>
     <p class="kg-lead">Donnerstags in der 5. Stunde (11:55–12:45), außer in Ferien und an Feiertagen. Anwesenheit per Klick auf das Kürzel, Tagesordnungspunkte aus dem Themenspeicher.</p>
   </header>
@@ -2423,7 +2441,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ KALENDER ═══ -->
 <div id="tab-kalender" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Jahreskalender</h1>
     <p class="kg-lead" id="cal-lead">Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
   </header>
@@ -2435,7 +2453,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ EINSTELLUNGEN ═══ -->
 <div id="tab-einstellungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.0.4 Werkstatt</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.1 Werkstatt</span></p>
     <h1 class="kg-title">Einstellungen</h1>
     <p class="kg-lead">Team, Jahrgangs-Zuordnungen, Termine der Förderplankonferenzen, Schuljahreswechsel und Synchronisation.</p>
   </header>
@@ -2524,7 +2542,7 @@ b,strong,th{font-weight:500}
 <!-- ═══ FUSS (Le.pApP) ═══ -->
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet</p>
-  <p>Le.pApP · GU-Team-Tool 8.0.4 Werkstatt · © 2026 P. Weins (w1pet)</p>
+  <p>Le.pApP · GU-Team-Tool 8.1 Werkstatt · © 2026 P. Weins (w1pet)</p>
   <p>Alle Eingaben bleiben im Speicher dieses Browsers. Das Tool sendet nichts nach außen, solange keine SharePoint-Synchronisation eingerichtet ist. Für Schüler*innen nur Kürzel verwenden.</p>
   <details>
     <summary>Datenschutz und Löschen</summary>
@@ -4006,8 +4024,10 @@ function stzAddThema() {
     id: 'th-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
     text: txt,
     by: ME.initials, byName: ME.name, ci: ME.ci,
-    at: Date.now()
+    at: Date.now(),
+    offen: true
   });
+  stzSeen(o.themenspeicher[0].id);
   inp.value = '';
   logActivity('add', 'hat ein Thema in den Themenspeicher gestellt', txt);
   updatePresence();
@@ -4210,6 +4230,71 @@ function renderNextSitzung() {
   </div>`;
 }
 
+/* 8.1: Themen einreichen und einlesen */
+function stzSeen(id){
+  const o = stzEnsure();
+  if (!Array.isArray(o.themenSeen)) o.themenSeen = [];
+  if (id && o.themenSeen.indexOf(id) < 0) o.themenSeen.push(id);
+}
+function stzOffeneThemen(){
+  return (stzEnsure().themenspeicher || []).filter(t => t.offen);
+}
+function stzThemenEinreichen(){
+  const offen = stzOffeneThemen();
+  if (!offen.length) return;
+  const kz = (ME.initials || 'NN').replace(/[^A-Za-zÄÖÜäöüß0-9]/g,'') || 'NN';
+  const datum = new Date().toISOString().slice(0,10);
+  const paket = {
+    schema: 'gu-themen', version: 1,
+    von: { kuerzel: ME.initials || '', name: ME.name || '' },
+    exportiert: new Date().toISOString(),
+    themen: offen.map(t => ({ id:t.id, text:t.text, by:t.by, byName:t.byName, ci:t.ci, at:t.at }))
+  };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(paket, null, 2)], { type:'application/json' }));
+  a.download = 'GU-Themen_' + kz + '_' + datum + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  offen.forEach(t => { delete t.offen; t.eingereicht = Date.now(); });
+  saveSitzungen();
+  renderSitzungen();
+  uiAlert(offen.length + (offen.length === 1 ? ' Thema' : ' Themen') + ' als Datei „' + a.download + '“ heruntergeladen.\n\nBitte in den Ordner „GU-Team Themen-Eingang“ legen.');
+}
+function stzThemenEinlesenStart(){
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'application/json,.json'; inp.multiple = true; inp.style.display = 'none';
+  inp.onchange = () => { stzThemenEinlesen(Array.from(inp.files || [])); inp.remove(); };
+  document.body.appendChild(inp); inp.click();
+}
+async function stzThemenEinlesen(dateien){
+  if (!dateien.length) return;
+  const o = stzEnsure();
+  if (!Array.isArray(o.themenSeen)) o.themenSeen = [];
+  const bekannt = new Set(o.themenSeen.concat(o.themenspeicher.map(t => t.id)));
+  let neu = 0, doppelt = 0, falsch = [];
+  for (const f of dateien) {
+    let p = null;
+    try { p = JSON.parse(await f.text()); } catch(e) { falsch.push(f.name); continue; }
+    if (!p || p.schema !== 'gu-themen' || !Array.isArray(p.themen)) { falsch.push(f.name); continue; }
+    p.themen.forEach(t => {
+      if (!t || !t.id || !t.text) return;
+      if (bekannt.has(t.id)) { doppelt++; return; }
+      bekannt.add(t.id);
+      o.themenspeicher.push({ id:String(t.id), text:String(t.text).slice(0,200), by:String(t.by||''), byName:String(t.byName||''), ci:Number(t.ci)||0, at:Number(t.at)||Date.now() });
+      o.themenSeen.push(String(t.id));
+      neu++;
+    });
+  }
+  o.themenspeicher.sort((x,y) => (y.at||0) - (x.at||0));
+  if (neu) logActivity('add', 'hat ' + neu + (neu === 1 ? ' eingereichtes Thema' : ' eingereichte Themen') + ' übernommen', '');
+  saveSitzungen(); saveActivity();
+  renderSitzungen();
+  let msg = neu + (neu === 1 ? ' neues Thema' : ' neue Themen') + ' aus ' + dateien.length + (dateien.length === 1 ? ' Datei' : ' Dateien') + ' übernommen.';
+  if (doppelt) msg += '\n' + doppelt + ' schon bekannt, übersprungen.';
+  if (falsch.length) msg += '\n\nKeine Themen-Datei: ' + falsch.join(', ');
+  uiAlert(msg);
+}
+
 function renderThemenspeicher() {
   const wrap = document.getElementById('stz-themen-wrap');
   if (!wrap) return;
@@ -4221,7 +4306,7 @@ function renderThemenspeicher() {
     return `<div class="stz-thema">
       <div class="stz-thema-text">
         ${esc(t.text)}
-        <span class="stz-thema-meta">eingebracht von <strong>${esc(t.byName||t.by||'?')}</strong> · ${fmtAgo(t.at||Date.now())}</span>
+        <span class="stz-thema-meta">eingebracht von <strong>${esc(t.byName||t.by||'?')}</strong> · ${fmtAgo(t.at||Date.now())}${t.offen ? '<span class="stz-offen">noch nicht eingereicht</span>' : ''}</span>
       </div>
       <div class="stz-thema-actions">
         <button class="stz-thema-act" onclick="stzThemaToTOP('${t.id}')" title="Auf nächste Tagesordnung setzen">→ TO</button>
@@ -4243,6 +4328,11 @@ function renderThemenspeicher() {
       <input type="text" id="stz-thema-input" placeholder="Thema für eine spätere Sitzung …" maxlength="200"
         onkeydown="if(event.key==='Enter'){event.preventDefault();stzAddThema();}">
       <button onclick="stzAddThema()">+ Hinzufügen</button>
+    </div>
+    <div class="stz-einreichen">
+      ${(() => { const n = stzOffeneThemen().length; return `<button class="${n ? 'an' : ''}" ${n ? '' : 'disabled'} onclick="stzThemenEinreichen()">Meine Themen einreichen${n ? ' (' + n + ')' : ''}</button>`; })()}
+      <button onclick="stzThemenEinlesenStart()">Eingereichte Themen einlesen</button>
+      <span class="hilfe">Einreichen erzeugt eine kleine Datei für den Ordner „GU-Team Themen-Eingang“. Die Sitzungsleitung liest von dort mehrere Dateien auf einmal ein.</span>
     </div>
     <div>${themenHtml}</div>
   </div>`;
@@ -5927,7 +6017,8 @@ function spImportLocalState(evt) {
     try {
       const p = JSON.parse(e.target.result);
       if (p.schema !== 'gu-team-state') { uiAlert('Ungültige JSON.'); return; }
-      if (!await uiConfirm('Aktueller Stand wird vollständig überschrieben. Fortfahren?')) return;
+      const offenN = (typeof stzOffeneThemen === 'function') ? stzOffeneThemen().length : 0;
+      if (!(await uiConfirm('Aktueller Stand wird vollständig überschrieben. Fortfahren?' + (offenN ? '\n\nAchtung: ' + offenN + (offenN === 1 ? ' Thema ist' : ' Themen sind') + ' noch nicht eingereicht und ginge verloren. Vorher „Meine Themen einreichen“ nutzen.' : '')))) return;
       spApplySnapshot(p);
       if (typeof renderAll === 'function') renderAll();
       spToast('Stand wiederhergestellt', 'success');

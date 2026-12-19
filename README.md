@@ -4,7 +4,7 @@ Arbeitswerkzeug für das Team Gemeinsames Lernen (GU-Team) der Kupferstädter Ge
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 17.12.2026 · Version 8.0.4
+Stand dieser Notiz: 19.12.2026 · Version 8.1
 
 ---
 
@@ -44,6 +44,13 @@ In den **Einstellungen** des Tools, Abschnitt **Cloud-Synchronisation**:
 Empfehlung für das Team: Eine Person führt den Stand. Sie exportiert ihn nach jeder Sitzung und legt die Datei in Teams unter „Dateien“ ab. Die anderen importieren sie bei Bedarf.
 
 Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) exportieren.
+
+## Themen für die Teamsitzung einreichen
+
+- Jede*r trägt Themen unter **Teamsitzungen → Themenspeicher** ein. Neue Themen sind zunächst „noch nicht eingereicht“.
+- **Meine Themen einreichen** lädt eine kleine Datei herunter (`GU-Themen_Kürzel_Datum.json`). Sie gehört in den Ordner **GU-Team Themen-Eingang**.
+- Die Sitzungsleitung wählt **Eingereichte Themen einlesen** und markiert alle Dateien im Ordner auf einmal. Neue Themen kommen in den Themenspeicher, schon bekannte werden übersprungen.
+- Vor dem Import eines Gesamtstands zuerst die eigenen Themen einreichen, sonst gehen sie verloren. Das Tool warnt davor.
 
 ## Neue Version einspielen
 
