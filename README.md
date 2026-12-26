@@ -4,7 +4,7 @@ Arbeitswerkzeug für das Team Gemeinsames Lernen (GU-Team) der Kupferstädter Ge
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 25.12.2026 · Version 8.1.7
+Stand dieser Notiz: 26.12.2026 · Version 8.2
 
 ---
 
@@ -43,6 +43,8 @@ In den **Einstellungen** des Tools, Abschnitt **Cloud-Synchronisation**:
 
 Der Gesamtstand heißt `GU-Team-Stand_JJJJ-MM-TT_HHMM_KÜRZEL.json` und liegt im Ordner **GU-Team**. Beim Import zeigt das Tool, von wann und von wem die Datei ist, und warnt, wenn sie älter ist als der letzte Stand im eigenen Browser.
 
+War es die falsche Datei: **Stand vor dem letzten Einlesen zurückholen** im selben Abschnitt. Der vorige Stand bleibt dafür bis zu 30 Tage im Browser.
+
 **Staffelstab für alle, die schreiben** (Peter Weins, Schulleitung, Vertretung, Protokollführung):
 
 1. Vorher die neueste Datei aus „GU-Team“ importieren.
@@ -78,6 +80,17 @@ Wurde das Schuljahr versehentlich gewechselt: **Einstellungen → Schuljahreswec
 2. Die neue Datei in `index.html` umbenennen.
 3. In diesem Repository die alte `index.html` ersetzen (Add file → Upload files) und speichern (Commit).
 4. Nach ein bis zwei Minuten ist die neue Version online. Die Daten in den Browsern bleiben erhalten, solange die Adresse gleich bleibt.
+
+Danach laden alle die Seite einmal neu. Bis dahin arbeitet ein offenes Fenster mit der alten Version weiter.
+
+## Neu in 8.2
+
+- Zwei offene Fenster überschreiben sich nicht mehr.
+- Angefangene Notizen, Aufgaben und Themen bleiben stehen, wenn man anderswo etwas abhakt.
+- Das Zusammenführen über SharePoint erfasst alle Bereiche.
+- Eine beschädigte Stand-Datei legt das Tool nicht mehr lahm.
+- Entschiedene AO-SF-Verfahren gelten nicht mehr als überfällig; Sitzungen fallen nicht mehr auf Feiertage.
+- Gestaltung nach „Ein Licht“: Erhaben heißt bedienbar, eingedrückt heißt gewählt.
 
 ## Umzug an eine andere Adresse
 
