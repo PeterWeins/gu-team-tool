@@ -34,9 +34,23 @@ nicht erfasst.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Le.pApP · GU-Team 8.2</title>
+<title>Le.pApP · GU-Team 8.3</title>
 
 <!-- ════════════════════════════════════════════════════════════════
+     8.3 — Wünsche der Schulleitung (28.12.2026)
+     ────────────────────────────────────────────────────────────────
+       · Jahresplanung je Jahrgang: Ansicht Alles, Gesamtes Team,
+         Jg. 5 bis 10; jede Aufgabe lässt sich zuordnen; je Jahrgang
+         ein Feld für Besonderheiten
+       · Sekretariat: Die Bestellmail enthält einen Link. Dort trägt das
+         Sekretariat nur „geliefert“ und „bezahlt“ ein und schickt eine
+         Rückmeldung, die das Tool nach Bestätigung übernimmt
+       · Archiv (frühere Jahrgänge): Beim Schuljahreswechsel wird das alte Jahr
+         je Jahrgang abgelegt, einsehbar nach Schuljahr oder Jahrgang
+     Neue Schlüssel: gu-jgplan, gu-archiv, gu-sekretariat. Der Stand
+     bekommt die Felder jgPlan und archiv, ältere Stände bleiben lesbar.
+     ════════════════════════════════════════════════════════════════
+
      8.2 — Ein Licht und Prüflauf (26.12.2026)
      ────────────────────────────────────────────────────────────────
      Gestaltung: „Ein Licht“ (K1–K6): Knöpfe erhaben, Gewähltes
@@ -2467,6 +2481,36 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 
 @media (prefers-contrast:more){:root{--kontur:var(--tinte)}}
 @media print{:is(#ein #licht,.kg-nav .nav-tab,.btn,.btn-primary,.btn-secondary,.btn-danger,.btn-add,.btn-assign,.fpk-btn,.cloud-btn,.wiz-btn,.stz-add-btn,.ip-add-btn,.stz-complete-btn,.stz-themen-add button,.stz-thema-act,.stz-einreichen button,.ich-wahl button,.ui-dlg-ft button,.sjw-option,.kg-loeschen,.btn-icon,.jp-add-btn,.jp-task-act,.task-note-toggle,.stz-top-act,.stz-anw-chip,.jp-chk,.chk,.ip-status-dot,.ip-del,.color-swatch,.kg-side #sync-pill),input[type=checkbox]{box-shadow:none!important}}
+
+/* 8.3 */
+.jp-wahl{flex-wrap:wrap}
+.jp-jg{flex:none;font:inherit;font-size:var(--s0);color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:0 var(--a0);max-width:5rem;min-height:1.5rem}
+.jp-jg.gesetzt{background:var(--teal-l);color:var(--teal-d);border-color:var(--teal-m)}
+.jp-add select{font:inherit;font-size:var(--s0);width:100%;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);padding:var(--a0);flex-basis:100%}
+.jp-add{flex-wrap:wrap}.jp-add input{min-width:0}
+.jp-jgkopf{margin-bottom:var(--a2)}
+.jp-jgkopf p{margin:0 0 var(--a1);line-height:1.5}
+.jp-jgkopf label,.sek label{display:block;font-size:var(--s0);color:var(--ink-2);margin-bottom:var(--a0)}
+.jp-jgkopf textarea,.sek textarea,.ui-dlg.mail textarea.kurz{width:100%;box-sizing:border-box;min-height:5.5rem;border:1px solid var(--line);border-radius:10px;padding:var(--a1);font:inherit;font-size:var(--s1);line-height:1.5;background:#fff;color:var(--ink)}
+.arch{border-top:var(--linie-fein,1px solid var(--line));padding:var(--a1) 0}
+.arch>summary{cursor:pointer;font-size:var(--s1);line-height:1.5}
+.arch-in{padding:var(--a1) 0 var(--a2) var(--a2);font-size:var(--s0);line-height:1.5;overflow-wrap:anywhere}
+.arch-in .teil{border-top:1px solid var(--line-soft);padding:var(--a1) 0}
+.arch-in strong{font-weight:500}
+.arch-in ul{margin:var(--a0) 0;padding-left:var(--a2)}
+.arch-in .notiz{white-space:pre-wrap}
+body.sek-an .kg-schale{display:none}
+.sek{max-width:58rem;margin:0 auto;padding:var(--a4) var(--a2)}
+.sek .kg-kopf{margin-bottom:var(--a3)}
+.sek #sek-text{min-height:14rem;margin-top:var(--a2)}
+.sek .post{background:var(--papier,var(--card));border:1px solid var(--line);border-radius:16px;padding:var(--a2) var(--a3);margin-bottom:var(--a2)}
+.sek .post h2{font-size:var(--s1);font-weight:500;margin:0;overflow-wrap:anywhere}
+.sek .klein{font-size:var(--s0);color:var(--ink-2);line-height:1.5;margin:0 0 var(--a1)}
+.sek .felder{display:flex;flex-wrap:wrap;gap:var(--a1) var(--a3);align-items:flex-end}
+.sek input{font:inherit;font-size:var(--s1);padding:var(--a0) var(--a1);border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);box-sizing:border-box;min-height:2.625rem}
+.sek input[aria-invalid="true"]{border-color:var(--krapp,#7A2E26)}
+.sek .knoepfe{display:flex;flex-wrap:wrap;gap:var(--a1);margin-top:var(--a1)}
+.sek h3{font-size:var(--s1);font-weight:500;margin:var(--a3) 0 var(--a1)}
 </style>
 
 </head>
@@ -2478,7 +2522,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Bereiche des GU-Team-Tools">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.2</small></div>
+    <div><b>GU-Team</b><small id="tb-sub">Le.pApP · 8.3</small></div>
   </div>
   <nav class="kg-nav" aria-label="Ansichten">
     <button class="nav-tab active" data-tab="dashboard" aria-current="page" onclick="showTab('dashboard',this)">Übersicht</button>
@@ -2488,6 +2532,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
     <button class="nav-tab" data-tab="sitzungen" onclick="showTab('sitzungen',this)">Teamsitzungen</button>
     <button class="nav-tab" data-tab="pauschale" onclick="showTab('pauschale',this)" title="Inklusionspauschale">Pauschale</button>
     <button class="nav-tab" data-tab="kalender" onclick="showTab('kalender',this)">Jahreskalender</button>
+    <button class="nav-tab" data-tab="archiv" onclick="showTab('archiv',this)" title="Frühere Jahrgänge und Schuljahre">Archiv</button>
     <button class="nav-tab einst" data-tab="einstellungen" onclick="showTab('einstellungen',this)">Einstellungen</button>
   </nav>
   <div class="kg-side-block">
@@ -2510,7 +2555,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <div id="tab-dashboard" class="content">
   <div class="kg-phi">
     <header class="kg-kopf kg-feld">
-      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+      <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
       <h1 class="kg-title">Das GU-Team auf einen Blick</h1>
       <p class="kg-lead" id="kopf-lead">—</p>
     </header>
@@ -2604,7 +2649,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ JAHRGÄNGE ═══ -->
 <div id="tab-jahrgaenge" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Jahrgänge 5–10</h1>
     <p class="kg-lead">Wer in welchem Jahrgang arbeitet, welche Förderschwerpunkte dort liegen und was die Schülerverwaltung meldet.</p>
   </header>
@@ -2618,7 +2663,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ CHECKLISTE ═══ -->
 <div id="tab-checkliste" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Förderplankonferenz vorbereiten</h1>
     <p class="kg-lead">Fünf Phasen von vier Wochen vorher bis eine Woche danach. Jedes Häkchen zeigt, wer es gesetzt hat und wann.</p>
   </header>
@@ -2635,21 +2680,23 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ JAHRESPLANUNG ═══ -->
 <div id="tab-jahresplanung" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Jahresplanung <span class="sj" id="jp-sj-label">2025/26</span></h1>
-    <p class="kg-lead">Standard-Vorschläge fürs Schuljahr. Was wann, von wem und welche zusätzlichen Aufgaben aufgenommen werden, entscheidet das GU-Team gemeinsam.</p>
+    <p class="kg-lead">Was das ganze Team betrifft und was nur ein Jahrgang braucht. Jede Aufgabe lässt sich einem Jahrgang zuordnen. Die Vorschläge sind ein Anfang, über Änderungen entscheidet das GU-Team gemeinsam.</p>
     <div class="kg-kopf-zeile">
       <span id="jp-progress-badge" class="badge b-gray">—</span>
       <button class="btn-secondary" onclick="resetJahresplanung()" title="Alle Häkchen und eigenen Aufgaben zurücksetzen — Standards bleiben.">Schuljahr zurücksetzen</button>
     </div>
   </header>
+  <div class="fpk-toggle jp-wahl" id="jp-wahl" role="group" aria-label="Welche Aufgaben anzeigen?"></div>
+  <div id="jp-jgkopf"></div>
   <div id="jp-grid"></div>
 </div>
 
 <!-- ═══ TEAMSITZUNGEN ═══ -->
 <div id="tab-sitzungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Teamsitzungen <span class="sj" id="stz-sj-label">2025/26</span></h1>
     <p class="kg-lead">Donnerstags in der 5. Stunde (11:55–12:45), außer in Ferien und an Feiertagen. Anwesenheit per Klick auf das Kürzel, Tagesordnungspunkte aus dem Themenspeicher.</p>
   </header>
@@ -2663,7 +2710,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ INKLUSIONSPAUSCHALE ═══ -->
 <div id="tab-pauschale" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Inklusionspauschale <span class="sj" id="ip-jahr-label"></span></h1>
     <p class="kg-lead">Wünsche des Teams, vom Vorschlag bis zur Abrechnung. Ein Klick auf einen Kreis setzt den Schritt auf heute, ein zweiter nimmt ihn zurück. Ein Klick auf das Datum ändert es.</p>
   </header>
@@ -2673,7 +2720,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ KALENDER ═══ -->
 <div id="tab-kalender" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Jahreskalender</h1>
     <p class="kg-lead" id="cal-lead">Förderplankonferenzen, Förderpläne und Ferien in NRW, Monat für Monat.</p>
   </header>
@@ -2682,10 +2729,20 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
   <div class="cal-grid" id="cal-grid"></div>
 </div>
 
+<!-- ═══ FRÜHERE JAHRGÄNGE ═══ -->
+<div id="tab-archiv" class="content hidden">
+  <header class="kg-kopf">
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
+    <h1 class="kg-title">Frühere Jahrgänge</h1>
+    <p class="kg-lead">Bei jedem Schuljahreswechsel wird das alte Jahr hier abgelegt: wer in welchem Jahrgang war, was geplant und erledigt wurde und welche Besonderheiten notiert sind.</p>
+  </header>
+  <div id="archiv-wrap"></div>
+</div>
+
 <!-- ═══ EINSTELLUNGEN ═══ -->
 <div id="tab-einstellungen" class="content hidden">
   <header class="kg-kopf">
-    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.2</span></p>
+    <p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">8.3</span></p>
     <h1 class="kg-title">Einstellungen</h1>
     <p class="kg-lead">Team, Jahrgangs-Zuordnungen, Termine der Förderplankonferenzen, Schuljahreswechsel und Synchronisation.</p>
   </header>
@@ -2717,7 +2774,7 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
         </div>
         <button class="btn-primary" onclick="toggleSJW()">Jetzt wechseln →</button>
       </div>
-      <div style="font-size:var(--s0);color:var(--purple-d)">Beim Schuljahreswechsel rücken alle Teamzuordnungen automatisch um eine Jahrgangsstufe hoch. Jg. 10 scheidet aus, Jg. 5 startet leer.</div>
+      <div style="font-size:var(--s0);color:var(--purple-d)">Beim Schuljahreswechsel rücken alle Teamzuordnungen automatisch um eine Jahrgangsstufe hoch. Jg. 10 scheidet aus, Jg. 5 startet leer. Das alte Jahr wird vorher im „Archiv“ abgelegt.</div>
     </div>
     <div class="sjw-confirm hidden" id="sjw-confirm">
       <div class="sjw-confirm-title" id="sjw-confirm-title">Wechsel zu 2026/27 — Was soll mit den Zuordnungen passieren?</div>
@@ -2783,14 +2840,15 @@ input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:
 <!-- ═══ FUSS (Le.pApP) ═══ -->
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet</p>
-  <p>Le.pApP · GU-Team-Tool 8.2 · © 2026 P. Weins (w1pet) · MIT-Lizenz</p>
+  <p>Le.pApP · GU-Team-Tool 8.3 · © 2026 P. Weins (w1pet) · MIT-Lizenz</p>
   <p>Nutzen, verändern und weitergeben ist erlaubt, wenn der Urheber- und Lizenzhinweis erhalten bleibt. Der Name „Le.pApP“ ist davon nicht erfasst. <a href="https://github.com/PeterWeins/gu-team-tool/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenztext</a> · Schrift Jost: SIL Open Font License 1.1</p>
   <p>Alle Eingaben bleiben im Speicher dieses Browsers. Das Tool sendet nichts nach außen, solange keine SharePoint-Synchronisation eingerichtet ist. Für Schüler*innen nur Kürzel verwenden.</p>
   <details>
     <summary>Datenschutz und Löschen</summary>
     <ul>
-      <li>Gespeichert werden Team, Zuordnungen, Häkchen, Notizen, Sitzungsprotokolle, Jahresplanung und Inklusionspauschale unter Schlüsseln, die mit „gu-“ beginnen.</li>
+      <li>Gespeichert werden Team, Zuordnungen, Häkchen, Notizen, Sitzungsprotokolle, Jahresplanung, frühere Jahrgänge und Inklusionspauschale unter Schlüsseln, die mit „gu-“ beginnen.</li>
       <li>Aus der Schülerverwaltung kommen nur zusammengezählte Werte je Jahrgang, keine Namen.</li>
+      <li>Der Link in der Bestellmail enthält Bezeichnung, Anzahl und Preis der bestellten Wünsche, keine Namen und keine Kürzel. Dieser Teil der Adresse wird nicht an den Webserver übertragen.</li>
       <li>Vor dem Löschen bei Bedarf in den Einstellungen ein JSON-Backup ziehen.</li>
       <li>Beim Einlesen eines Stands bleibt der vorige 30 Tage in diesem Browser, damit er sich zurückholen lässt.</li>
     </ul>
@@ -2952,6 +3010,8 @@ let S = {
   fpkDates: { 1: '2025-10-01', 2: '2026-04-16' },
   // v7.3: Jahresplanung — pro Monat done/meta/custom/hidden
   jahresplan: {},
+  // 8.3: Besonderheiten je Jahrgang und abgelegte Schuljahre
+  jgPlan: {}, archiv: [],
   // v7.4: Teamsitzungen — Themenspeicher + Protokolle
   sitzungen: { themenspeicher: [], protokolle: {} },
   // v7.5: Inklusionspauschale — wird beim ersten Aufruf mit Default-Werten initialisiert
@@ -2977,7 +3037,7 @@ const ME = {
 // ═══════════════════════════════════════════════════════
 // STORAGE
 // ═══════════════════════════════════════════════════════
-const GU_TEILE = ['gu-schuljahr','gu-members','gu-assignments','gu-fpk1','gu-fpk2','gu-fpkmeta1','gu-fpkmeta2','gu-jgmeta','gu-activity','gu-presence','gu-me','gu-fpkdates','gu-jahresplan','gu-sitzungen','gu-inklusionspauschale'];
+const GU_TEILE = ['gu-schuljahr','gu-members','gu-assignments','gu-fpk1','gu-fpk2','gu-fpkmeta1','gu-fpkmeta2','gu-jgmeta','gu-activity','gu-presence','gu-me','gu-fpkdates','gu-jahresplan','gu-sitzungen','gu-inklusionspauschale','gu-jgplan','gu-archiv'];
 /* 8.2: Speichern mit Rückmeldung. Ohne Browserspeicher (Dateivorschau in Teams,
    Privatmodus, Speicher voll) ging bisher alles still verloren. */
 let guSpeicherOk = true;
@@ -3014,7 +3074,9 @@ function guPruefeStand(p) {
   if (p.presence != null) p.presence = obj(p.presence) ? p.presence : {};
   if (p.jahresplan != null) { const j = {}; if (obj(p.jahresplan)) Object.keys(p.jahresplan).filter(m => /^(0\d|1[0-2])$/.test(m)).forEach(m => {
     const o = obj(p.jahresplan[m]) ? p.jahresplan[m] : {};
-    j[m] = { done:schluessel(o.done), meta:schluessel(o.meta, spur), hidden:schluessel(o.hidden), custom:(Array.isArray(o.custom) ? o.custom : []).filter(t => obj(t) && t.id).map(t => Object.assign({}, t, { id:id(t.id), text:String(t.text||'') })) }; }); p.jahresplan = j; }
+    j[m] = { done:schluessel(o.done), meta:schluessel(o.meta, spur), hidden:schluessel(o.hidden), jg:schluessel(o.jg, jpJgZahl), custom:(Array.isArray(o.custom) ? o.custom : []).filter(t => obj(t) && t.id).map(t => Object.assign({}, t, { id:id(t.id), text:String(t.text||''), jg:jpJgZahl(t.jg) })) }; }); p.jahresplan = j; }
+  if (p.jgPlan != null) { const n = {}; if (obj(p.jgPlan)) JGS.forEach(j => { const e = p.jgPlan[j]; if (obj(e)) n[j] = { notiz:String(e.notiz||''), at:zahl(e.at,0), by:String(e.by||'') }; }); p.jgPlan = n; }
+  if (p.archiv != null) p.archiv = (Array.isArray(p.archiv) ? p.archiv : []).filter(a => obj(a) && a.id && /^20\d\d\/\d\d$/.test(a.schuljahr) && obj(a.jg)).map(a => Object.assign({}, a, { id:id(a.id), at:zahl(a.at,0) }));
   if (p.sitzungen != null) {
     const s = obj(p.sitzungen) ? Object.assign({}, p.sitzungen) : {}, zeit = (x, sonst) => /^\d\d:\d\d$/.test(x) ? x : sonst;
     const aus = o => obj(o) ? { offenAus: Object.assign({}, o, { sitzId:id(o.sitzId), topId:id(o.topId) }) } : {};
@@ -3050,6 +3112,8 @@ function ladeTeil(k) {
     if (k==='gu-me') Object.assign(ME, v);
     if (k==='gu-fpkdates') nimm({ fpkDates:v });
     if (k==='gu-jahresplan') nimm({ jahresplan:v });
+    if (k==='gu-jgplan') nimm({ jgPlan:v });
+    if (k==='gu-archiv') nimm({ archiv:v });
     if (k==='gu-sitzungen') nimm({ sitzungen:v });
     if (k==='gu-inklusionspauschale') nimm({ inklusionspauschale:v });
   } catch(e) {}
@@ -3118,6 +3182,8 @@ function saveFPK(n) {
 function saveActivity() { save('gu-activity', S.activity); save('gu-presence', S.presence); }
 function saveFPKDates() { save('gu-fpkdates', S.fpkDates); }
 function saveJahresplan() { save('gu-jahresplan', S.jahresplan); }
+function saveJgPlan() { save('gu-jgplan', S.jgPlan); }
+function saveArchiv() { save('gu-archiv', S.archiv); }
 function saveSitzungen() { save('gu-sitzungen', S.sitzungen); }
 function saveIP() { save('gu-inklusionspauschale', S.inklusionspauschale); }
 
@@ -3638,8 +3704,13 @@ function toggleSJW(){
 async function doSJW(mode){
   const [y1,y2]=S.schuljahr.split('/');
   const ziel=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
-  if(!await uiConfirm(`Wirklich zum Schuljahr ${ziel} wechseln?\n\nHaken und Notizen der FPK-Checklisten werden gelöscht` + (mode==='advance' ? ' und alle Zuordnungen rücken einen Jahrgang hoch.' : '.') + `\nDer Wechsel lässt sich danach rückgängig machen.` + (y1 >= sjKalender().slice(0,4) && ![5,6].includes(new Date().getMonth()) ? `\n\nAchtung: Nach dem Kalender läuft gerade ${sjKalender()}.` : ''))) return;
-  sjSichern('Wechsel');
+  if(!await uiConfirm(`Wirklich zum Schuljahr ${ziel} wechseln?\n\n${S.schuljahr} wird im „Archiv“ abgelegt. Danach sind die FPK-Checklisten und die Häkchen der Jahresplanung wieder leer` + (mode==='advance' ? '. Alle Zuordnungen rücken einen Jahrgang hoch.' : '.') + `\nDer Wechsel lässt sich danach rückgängig machen.` + (y1 >= sjKalender().slice(0,4) && ![5,6].includes(new Date().getMonth()) ? `\n\nAchtung: Nach dem Kalender läuft gerade ${sjKalender()}.` : ''))) return;
+  const abgelegt = archivBauen();
+  sjSichern('Wechsel', { jahresplan:S.jahresplan, archivId:abgelegt.id });
+  S.archiv = [abgelegt].concat(S.archiv || []); saveArchiv();
+  /* Aufgaben und Besonderheiten bleiben beim Jahrgang, nur die Häkchen beginnen neu */
+  Object.keys(S.jahresplan || {}).forEach(m => { S.jahresplan[m] = Object.assign({}, S.jahresplan[m], { done:{}, meta:{} }); });
+  saveJahresplan();
   S.schuljahr=`${parseInt(y1)+1}/${parseInt(y2)+1}`;
   if(mode==='advance'){
     const old={...S.assignments};
@@ -3650,7 +3721,7 @@ async function doSJW(mode){
   S.sjwOpen=false;
   document.getElementById('sjw-confirm').classList.add('hidden');
   renderAll();
-  uiAlert(`Schuljahr gewechselt zu ${S.schuljahr}. Die FPK-Checklisten sind leer.\n\nNoch zu tun: neue FPK-Termine eintragen und bei Bedarf die Jahresplanung zurücksetzen.`);
+  uiAlert(`Schuljahr gewechselt zu ${S.schuljahr}. ${abgelegt.schuljahr} liegt im „Archiv“.\n\nNoch zu tun: neue FPK-Termine eintragen und in der Jahresplanung Aufgaben entfernen, die nur im alten Jahr galten.`);
 }
 
 /* 8.1.4: Sicherungen der letzten drei Wechsel. Sie gehen auch mit dem JSON-Stand mit. */
@@ -3666,8 +3737,8 @@ function sjVerlaufSpeichern() {
   try { localStorage.removeItem('gu-sjw-backup'); } catch(e){}
   save('gu-sj-verlauf', S.sjVerlauf);
 }
-function sjSichern(art) {
-  S.sjVerlauf = [JSON.parse(JSON.stringify({ schuljahr:S.schuljahr, assignments:S.assignments, fpk:S.fpk, fpkMeta:S.fpkMeta, art, at:Date.now() }))].concat(sjVerlauf()).slice(0,3);
+function sjSichern(art, dazu) {
+  S.sjVerlauf = [JSON.parse(JSON.stringify({ schuljahr:S.schuljahr, assignments:S.assignments, fpk:S.fpk, fpkMeta:S.fpkMeta, art, at:Date.now(), ...dazu }))].concat(sjVerlauf()).slice(0,3);
   sjVerlaufSpeichern();
 }
 /* Schuljahr nach Kalender: ab 1. August zählt das neue */
@@ -3689,10 +3760,12 @@ async function sjZurueck(ruecken) {
 async function undoSJW(){
   const b = sjVerlauf()[0];
   if(!b) return;
-  if(!await uiConfirm(`Letzte Änderung des Schuljahrs rückgängig machen?\n\nDas Schuljahr wird wieder ${b.schuljahr}, Zuordnungen und FPK-Haken werden wie davor. Spätere Änderungen daran gehen verloren.`)) return;
+  if(!await uiConfirm(`Letzte Änderung des Schuljahrs rückgängig machen?\n\nDas Schuljahr wird wieder ${b.schuljahr}, Zuordnungen und FPK-Haken werden wie davor.${b.jahresplan ? ' Auch die Jahresplanung wird wie vor dem Wechsel, und der abgelegte Eintrag im „Archiv“ entfällt.' : ''} Spätere Änderungen daran gehen verloren.`)) return;
   S.schuljahr=b.schuljahr;
   S.assignments=b.assignments||S.assignments;
   S.fpk=b.fpk||{1:{},2:{}}; if(b.fpkMeta) S.fpkMeta=b.fpkMeta;
+  if (b.jahresplan) { S.jahresplan = guPruefeStand({ jahresplan:b.jahresplan }).jahresplan; saveJahresplan(); }
+  if (b.archivId) { S.archiv = (S.archiv || []).filter(a => a.id !== b.archivId); saveArchiv(); }
   S.sjVerlauf = S.sjVerlauf.slice(1); sjVerlaufSpeichern();
   saveFPK(1); saveFPK(2); saveSchulj(); saveTeam();
   renderAll();
@@ -3909,6 +3982,7 @@ function showTab(id,btn){
   if(id==='jahresplanung') renderJahresplanung();
   if(id==='sitzungen') renderSitzungen();
   if(id==='pauschale') renderIP();
+  if(id==='archiv') renderArchiv();
 }
 
 // ═══════════════════════════════════════════════════════
@@ -3921,16 +3995,16 @@ function showTab(id,btn){
 // v7.3: JAHRESPLANUNG — Standard-Vorschläge + Custom-Tasks
 // ═══════════════════════════════════════════════════════
 const JAHRESPLAN_STANDARD = {
-  '08': [{ id:'std-08-1', text:'Lernstandsdiagnostik für neue Fünftklässler durchführen' }],
+  '08': [{ id:'std-08-1', jg:5, text:'Lernstandsdiagnostik für neue Fünftklässler durchführen' }],
   '09': [{ id:'std-09-1', text:'Individuelle Förderpläne finalisieren und digital verteilen' }],
   '10': [{ id:'std-10-1', text:'Erste runde Tische mit Eltern und Therapeut*innen' }],
   '11': [{ id:'std-11-1', text:'Neue AO-SF-Anträge fristgerecht bei der Bezirksregierung einreichen' }],
   '12': [{ id:'std-12-1', text:'Zwischenevaluation der Förderziele vor den Zeugniskonferenzen' }],
   '01': [{ id:'std-01-1', text:'Textuelle Zeugnisberichte für zieldifferent geförderte Jugendliche' }],
   '02': [{ id:'std-02-1', text:'Jährliche AO-SF-Überprüfungen (Fortbestand des Förderbedarfs)' }],
-  '03': [{ id:'std-03-1', text:'Nachteilsausgleiche für ZP10 und Klausuren schriftlich beantragen' }],
+  '03': [{ id:'std-03-1', jg:10, text:'Nachteilsausgleiche für ZP10 und Klausuren schriftlich beantragen' }],
   '04': [{ id:'std-04-1', text:'Übergabegespräche mit den abgebenden Grundschulen' }],
-  '05': [{ id:'std-05-1', text:'ZP10-Prüfungen begleiten · Förderpraxis-Kurse koordinieren' }],
+  '05': [{ id:'std-05-1', jg:10, text:'ZP10-Prüfungen begleiten · Förderpraxis-Kurse koordinieren' }],
   '06': [{ id:'std-06-1', text:'KAoA-Abschlussgespräche mit der Agentur für Arbeit' }],
   '07': [{ id:'std-07-1', text:'Teamarbeit evaluieren · neue Klassenpakete strukturieren' }]
 };
@@ -3955,11 +4029,45 @@ function jpEnsureMonth(m) {
 }
 
 // Liefert alle Tasks für einen Monat: Standards (außer ausgeblendete) + Customs
+/* 8.3: Aufgaben je Jahrgang. 0 heißt: Aufgabe des gesamten Teams. */
+let jpSicht = 'alle';
+const jpZiel = {};
+function jpJgZahl(x) { const n = Number(x); return JGS.includes(n) ? n : 0; }
+function jpJgVon(o, t) { return o.jg && t.id in o.jg ? jpJgZahl(o.jg[t.id]) : jpJgZahl(t.jg); }
+function jpPasst(jg) { return jpSicht === 'alle' || jg === (jpSicht === 'team' ? 0 : jpSicht); }
+function jpSetSicht(s) { jpSicht = s; renderJahresplanung(); }
+function jpOeffne(jg) { jpSicht = jg; showTab('jahresplanung'); }
+function jpSetJg(m, taskId, wert) {
+  const o = jpEnsureMonth(m), t = jpTasksOf(m).find(x => x.id === taskId); if (!t) return;
+  if (!o.jg) o.jg = {};
+  o.jg[taskId] = jpJgZahl(wert);
+  logActivity('edit', 'hat eine Aufgabe ' + (o.jg[taskId] ? 'Jahrgang ' + o.jg[taskId] : 'dem gesamten Team') + ' zugeordnet', JP_MONTH_NAMES[m] + ' · ' + t.text);
+  updatePresence(); saveJahresplan(); saveActivity(); renderJahresplanung();
+}
+function jgNotiz(jg, text) {
+  S.jgPlan = S.jgPlan || {};
+  S.jgPlan[jg] = { notiz:text, at:Date.now(), by:ME.name };
+  saveJgPlan();
+}
+function jpKopf() {
+  const wahl = document.getElementById('jp-wahl'), kopf = document.getElementById('jp-jgkopf');
+  if (!wahl || !kopf) return;
+  wahl.innerHTML = [['alle','Alles'],['team','Gesamtes Team']].concat(JGS.map(j => [j,'Jg. ' + j])).map(([w,l]) =>
+    `<button type="button" class="fpk-btn${jpSicht === w ? ' a1' : ''}" aria-pressed="${jpSicht === w}" data-fokus="jpw-${w}" onclick="jpSetSicht(${typeof w === 'number' ? w : "'" + w + "'"})">${l}</button>`).join('');
+  const jg = jpSicht;
+  if (typeof jg !== 'number') { kopf.innerHTML = ''; return; }
+  const namen = (S.assignments[jg] || []).map(getMember).filter(Boolean).map(m => esc(m.name)).join(', ');
+  kopf.innerHTML = `<div class="card jp-jgkopf"><div class="card-body">
+    <p><strong>Jahrgang ${jg}</strong> · ${namen || 'noch niemand zugeordnet'}</p>
+    <label for="jg-notiz-${jg}">Besonderheiten dieses Jahrgangs (keine Schülernamen)</label>
+    <textarea id="jg-notiz-${jg}" maxlength="2000" placeholder="Was dieser Jahrgang anders braucht als die anderen" oninput="jgNotiz(${jg}, this.value)">${esc(((S.jgPlan || {})[jg] || {}).notiz || '')}</textarea>
+  </div></div>`;
+}
 function jpTasksOf(m) {
   const o = jpEnsureMonth(m);
   const stds = (JAHRESPLAN_STANDARD[m] || []).filter(t => !o.hidden[t.id])
-    .map(t => ({ ...t, isStandard:true }));
-  const customs = (o.custom || []).map(t => ({ ...t, isStandard:false }));
+    .map(t => ({ ...t, jg:jpJgVon(o, t), isStandard:true }));
+  const customs = (o.custom || []).map(t => ({ ...t, jg:jpJgVon(o, t), isStandard:false }));
   return stds.concat(customs);
 }
 
@@ -3988,9 +4096,10 @@ function jpAddCustom(m) {
   const txt = inp.value.trim();
   if (!txt) { inp.focus(); return; }
   const o = jpEnsureMonth(m);
-  const id = 'c-' + m + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
-  o.custom.push({ id, text: txt });
-  logActivity('add', 'hat eine Aufgabe in der Jahresplanung ergänzt', JP_MONTH_NAMES[m] + ' · ' + txt);
+  const ziel = jpSicht === 'alle' ? (jpZiel[m] || '0') : jpSicht === 'team' ? '0' : String(jpSicht);
+  (ziel === 'je' ? JGS : [jpJgZahl(ziel)]).forEach(jg =>
+    o.custom.push({ id:'c-' + m + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), text:txt, jg }));
+  logActivity('add', 'hat eine Aufgabe in der Jahresplanung ergänzt', JP_MONTH_NAMES[m] + ' · ' + txt + (ziel === 'je' ? ' (für jeden Jahrgang)' : ziel !== '0' ? ' (Jg. ' + ziel + ')' : ''));
   updatePresence();
   saveJahresplan(); saveActivity();
   inp.value = '';
@@ -4005,6 +4114,7 @@ async function jpDeleteCustom(m, taskId) {
   o.custom = o.custom.filter(t => t.id !== taskId);
   delete o.done[taskId];
   delete o.meta[taskId];
+  if (o.jg) delete o.jg[taskId];
   logActivity('del', 'hat eine Jahresplanungs-Aufgabe entfernt', JP_MONTH_NAMES[m] + ' · ' + task.text);
   updatePresence();
   saveJahresplan(); saveActivity();
@@ -4035,7 +4145,7 @@ function jpUnhideAll(m) {
 async function resetJahresplanung() {
   const monate = Object.keys(S.jahresplan || {}).length;
   if (!await uiConfirm('Jahresplanung für ' + (S.schuljahr||'das Schuljahr') + ' zurücksetzen?\n\n' +
-               'Alle Häkchen, Bearbeiter-Spuren und eigenen Aufgaben werden entfernt. ' +
+               'Alle Häkchen, Bearbeiter-Spuren, eigenen Aufgaben und Zuordnungen werden entfernt, auch die der einzelnen Jahrgänge. Die Besonderheiten je Jahrgang bleiben. ' +
                'Standard-Vorschläge bleiben erhalten und sind wieder leer.\n\n' +
                'Diese Aktion kann nicht rückgängig gemacht werden.')) return;
   S.jahresplan = {};
@@ -4046,7 +4156,9 @@ async function resetJahresplanung() {
   spToast('Jahresplanung zurückgesetzt', 'success');
 }
 
-function renderJahresplanung() { behalteEingaben(document.getElementById('jp-grid'), zeichneJahresplanung); }
+function renderJahresplanung() {
+  behalteEingaben(document.getElementById('tab-jahresplanung'), jpKopf);
+  behalteEingaben(document.getElementById('jp-grid'), zeichneJahresplanung); }
 function zeichneJahresplanung() {
   const grid = document.getElementById('jp-grid');
   if (!grid) return;
@@ -4070,7 +4182,7 @@ function zeichneJahresplanung() {
 
   grid.innerHTML = JP_MONTH_ORDER.map(m => {
     const o = jpEnsureMonth(m);
-    const tasks = jpTasksOf(m);
+    const tasks = jpTasksOf(m).filter(t => jpPasst(t.jg));
     const doneN = tasks.filter(t => o.done[t.id]).length;
     totalDone += doneN; totalTasks += tasks.length;
 
@@ -4098,6 +4210,7 @@ function zeichneJahresplanung() {
           <span class="jp-task-txt" onclick="jpToggle('${m}','${t.id}')">${esc(t.text)}</span>
           ${metaStr}
         </div>
+        <select class="jp-jg${t.jg ? ' gesetzt' : ''}" data-fokus="jpj-${t.id}" aria-label="Zuordnung: ${esc(t.text)}" title="Für wen gilt diese Aufgabe?" onchange="jpSetJg('${m}','${t.id}',this.value)">${[0].concat(JGS).map(j => `<option value="${j}"${j === t.jg ? ' selected' : ''}>${j ? 'Jg. ' + j : 'Team'}</option>`).join('')}</select>
         <div class="jp-task-actions">${actBtn}</div>
       </div>`;
     }).join('');
@@ -4118,6 +4231,7 @@ function zeichneJahresplanung() {
         <input type="text" id="jp-add-input-${m}" placeholder="Eigene Aufgabe …" aria-label="Eigene Aufgabe für ${JP_MONTH_NAMES[m]}" maxlength="160"
           onkeydown="if(event.key==='Enter'){event.preventDefault();jpAddCustom('${m}');}">
         <button class="jp-add-btn" onclick="jpAddCustom('${m}')" title="Aufgabe hinzufügen" aria-label="Aufgabe für ${JP_MONTH_NAMES[m]} hinzufügen">+</button>
+        ${jpSicht === 'alle' ? `<select aria-label="Für wen gilt die neue Aufgabe im ${JP_MONTH_NAMES[m]}?" data-fokus="jpz-${m}" onchange="jpZiel['${m}']=this.value">${[['0','für das gesamte Team'],['je','für jeden Jahrgang einzeln']].concat(JGS.map(j => [String(j),'für Jahrgang ' + j])).map(([w,l]) => `<option value="${w}"${(jpZiel[m] || '0') === w ? ' selected' : ''}>${l}</option>`).join('')}</select>` : ''}
       </div>
     </div>`;
   }).join('');
@@ -5183,7 +5297,7 @@ async function ipDatum(id, stufe) {
 
 /* 8.1.5: Bestellung als Mail vorbereiten. Das Tool verschickt nichts:
    Es übergibt den Text an das Mailprogramm des Rechners oder an die Zwischenablage. */
-function ipMailText(liste) {
+function ipMailText(liste, mitLink) {
   const o = ipEnsure();
   const posten = liste.map((a, i) => (i+1) + '. ' + (a.bezeichnung || '(ohne Bezeichnung)') +
     (a.quelle ? '\n   Bestellangabe: ' + a.quelle : '') +
@@ -5192,6 +5306,7 @@ function ipMailText(liste) {
   const summe = liste.reduce((s,a) => s + a.einzelpreis * a.anzahl, 0);
   return 'Hallo' + (o.mailName ? ' ' + o.mailName : '') + ',\n\n' + (liste.length === 1 ? 'der folgende Wunsch aus der Inklusionspauschale ' + (o.jahr || '') + ' ist genehmigt. Kannst du ihn bitte bestellen?' : 'die folgenden Wünsche aus der Inklusionspauschale ' + (o.jahr || '') + ' sind genehmigt. Kannst du sie bitte bestellen?') +
     '\n\n' + posten + (liste.length > 1 ? '\n\nZusammen: ' + ipFmtEur(summe) : '') +
+    (mitLink ? '\n\nSobald etwas geliefert oder bezahlt ist, trag es bitte hier ein. Eine Anmeldung ist nicht nötig:\n' + sekLink('bestellung', { v:1, j:o.jahr || '', d:stzIsoDate(new Date()), w:liste.map(a => [a.id, String(a.bezeichnung || '').slice(0,90), a.einzelpreis, a.anzahl]) }) : '') +
     '\n\nVielen Dank und viele Grüße\n' + (ME.gewaehlt || ME.fromTeams ? ME.name : '');
 }
 async function ipKopieren(feld) {
@@ -5210,6 +5325,7 @@ function ipMail() {
       ${bereit.map(a => `<label class="wahl"><input type="checkbox" value="${a.id}"> <span>${esc(a.bezeichnung || '(ohne Bezeichnung)')} · ${ipFmtEur(a.einzelpreis * a.anzahl)}</span></label>`).join('')}
       ${warten ? `<div class="klein">Nicht aufgeführt, weil noch nicht genehmigt: ${warten}</div>` : ''}
     </fieldset>
+    <label class="wahl"><input type="checkbox" id="ip-mail-link" ${o.mailLink === false ? '' : 'checked'}> <span>Link beifügen, unter dem das Sekretariat „geliefert“ und „bezahlt“ einträgt</span></label>
     <label for="ip-mail-name">Vorname für die Anrede (darf leer bleiben)</label>
     <input id="ip-mail-name" type="text" autocomplete="off" maxlength="40" value="${esc(o.mailName || '')}">
     <label for="ip-mail-an">Mailadresse (darf leer bleiben)</label>
@@ -5224,14 +5340,15 @@ function ipMail() {
   const taste = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); zu(); } };
   let auto = '';
   bg.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = async () => {
-    const l = wahl(), neu = l.length ? ipMailText(l) : '';
+    const l = wahl(), neu = l.length ? ipMailText(l, q('#ip-mail-link').checked) : '';
     if (text.value !== auto && text.value.trim() && !await uiConfirm('Du hast den Text geändert. Bei einer neuen Auswahl wird er ersetzt. Fortfahren?')) { c.checked = !c.checked; return; }
     text.value = auto = neu;
+    if (c.id === 'ip-mail-link') { o.mailLink = c.checked; saveIP(); }
     q('[data-kopie]').disabled = q('[data-mail]').disabled = !l.length; fertig.hidden = true;
   });
   q('#ip-mail-name').oninput = e => {
     o.mailName = e.target.value.trim(); saveIP();
-    if (text.value === auto && auto) text.value = auto = ipMailText(wahl());
+    if (text.value === auto && auto) text.value = auto = ipMailText(wahl(), q('#ip-mail-link').checked);
   };
   const danach = satz => {
     const n = wahl().length;
@@ -5338,6 +5455,7 @@ function renderIP() {
           <label class="ip-budget-edit">Haushaltsjahr: <input type="text" inputmode="numeric" maxlength="4" value="${esc(o.jahr||'')}" onchange="ipSetJahr(this)"></label>
           <label class="ip-budget-edit">Jahresbudget: <input type="text" inputmode="decimal" value="${ipFmtFeld(o.budgetGesamt||0)}" onchange="ipSetBudget(this)"> €</label>
           <button type="button" class="btn-secondary" onclick="ipMail()">Bestellmail vorbereiten</button>
+          <button type="button" class="btn-secondary" onclick="sekRueckDialog()">Rückmeldung des Sekretariats eintragen</button>
           <button type="button" class="btn-secondary" onclick="ipNeuesJahr()">Neues Jahr beginnen</button>
         </span>
       </div>
@@ -5346,6 +5464,257 @@ function renderIP() {
   </div>`;
   ipSummen();
 }
+
+// ═══════════════════════════════════════════════════════
+// 8.3: FRÜHERE JAHRGÄNGE — beim Schuljahreswechsel abgelegt
+// ═══════════════════════════════════════════════════════
+/* Abgelegt wird lesbarer Text statt Kennungen, damit ein Eintrag auch dann stimmt,
+   wenn jemand das Team verlässt. Wer eine Aufgabe abgehakt hat, wird nicht mit abgelegt. */
+function archivBauen() {
+  const jg = {}, aufgaben = nr => JP_MONTH_ORDER.flatMap(m => {
+    const o = jpEnsureMonth(m);
+    return jpTasksOf(m).filter(t => t.jg === nr).map(t => ({ m, text:t.text, done:!!o.done[t.id] }));
+  });
+  JGS.forEach(j => {
+    const d = svData && svData[j];
+    jg[j] = { team:(S.assignments[j] || []).map(getMember).filter(Boolean).map(m => m.name), notiz:((S.jgPlan || {})[j] || {}).notiz || '', aufgaben:aufgaben(j),
+      sv: d ? { bestand:d.bestand, laufend:d.laufend, verdacht:d.verdacht } : null };
+  });
+  const fpk = [1,2].map(n => {
+    const alle = PHASES.flatMap(p => p.tasks.map((x, i) => p.id + '-' + i));
+    return { termin: fpkImSj(n) ? fpkDate(n) : '', erledigt:alle.filter(k => (S.fpk[n] || {})[k]).length, von:alle.length };
+  });
+  return JSON.parse(JSON.stringify({ id:'ar-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5), schuljahr:S.schuljahr, at:Date.now(), by:ME.initials === '?' ? '' : ME.name, jg, team:aufgaben(0), fpk }));
+}
+let archivSicht = 'jahr';
+function archivAufgaben(l) {
+  l = (Array.isArray(l) ? l : []).filter(Boolean);
+  if (!l.length) return '<div>Keine eigenen Aufgaben.</div>';
+  return `<div>Aufgaben: ${l.filter(a => a.done).length} von ${l.length} erledigt</div><ul>${l.map(a => `<li>${esc(JP_MONTH_NAMES[a.m] || '')}: ${esc(a.text)} · ${a.done ? 'erledigt' : 'offen geblieben'}</li>`).join('')}</ul>`;
+}
+function archivJg(titel, j) {
+  j = j || {}; const team = Array.isArray(j.team) ? j.team : [];
+  return `<div class="teil"><strong>${titel}</strong><div>Zuständig: ${team.map(esc).join(', ') || 'niemand eingetragen'}</div>
+    ${j.sv ? `<div>Aus der Schülerverwaltung: ${Number(j.sv.bestand) || 0} mit festgestelltem Bedarf, ${Number(j.sv.laufend) || 0} laufende Verfahren, ${Number(j.sv.verdacht) || 0} Verdachtsfälle</div>` : ''}
+    ${j.notiz ? `<div class="notiz">Besonderheiten: ${esc(j.notiz)}</div>` : ''}${archivAufgaben(j.aufgaben)}</div>`;
+}
+function renderArchiv() {
+  const el = document.getElementById('archiv-wrap'); if (!el) return;
+  const offen = new Set([...el.querySelectorAll('details[open]')].map(d => d.dataset.k));
+  const l = (S.archiv || []).slice().sort((a,b) => b.schuljahr.localeCompare(a.schuljahr) || b.at - a.at);
+  const auf = k => `data-k="${k}"${offen.has(k) ? ' open' : ''}`, tag = at => new Date(at).toLocaleDateString('de-DE');
+  if (!l.length) { el.innerHTML = '<div class="card"><div class="card-body">Noch ist kein Schuljahr abgelegt. Das passiert von selbst, sobald in den Einstellungen das Schuljahr gewechselt wird.</div></div>'; return; }
+  let inhalt;
+  if (archivSicht === 'jahr') inhalt = l.map(a => {
+    const fpk = (Array.isArray(a.fpk) ? a.fpk : []).map((f, i) => f ? `<div>FPK ${i ? 'II' : 'I'}: ${f.termin ? esc(fmtFPKDate(String(f.termin))) + ', ' : ''}Checkliste ${Number(f.erledigt) || 0} von ${Number(f.von) || 0}</div>` : '').join('');
+    return `<details class="arch" ${auf(a.id)}><summary>Schuljahr ${esc(a.schuljahr)} · abgelegt am ${tag(a.at)}${a.by ? ' von ' + esc(a.by) : ''}</summary><div class="arch-in">
+      ${JGS.map(j => archivJg('Jahrgang ' + j, a.jg[j])).join('')}
+      <div class="teil"><strong>Gesamtes Team</strong>${fpk}${archivAufgaben(a.team)}</div>
+      <button type="button" class="btn-secondary" onclick="archivLoeschen('${a.id}')">Diesen Eintrag löschen</button></div></details>`;
+  }).join('');
+  else {
+    const start = sj => Number(sj.slice(0,4)), kz = y => y + '/' + String((y + 1) % 100).padStart(2,'0'), g = {};
+    l.forEach(a => JGS.forEach(j => { const y = start(a.schuljahr) - (j - 5); (g[y] = g[y] || []).push({ a, j }); }));
+    inhalt = Object.keys(g).map(Number).sort((a,b) => b - a).map(y => {
+      const heute = start(S.schuljahr) - y + 5;
+      return `<details class="arch" ${auf('k' + y)}><summary>Beginn in Klasse 5: ${kz(y)} · ${heute > 10 ? 'nicht mehr in 5–10' : heute < 5 ? 'kommt noch' : 'jetzt Jahrgang ' + heute}</summary><div class="arch-in">
+        ${g[y].map(({ a, j }) => archivJg('Jahrgang ' + j + ' im Schuljahr ' + esc(a.schuljahr), a.jg[j])).join('')}</div></details>`;
+    }).join('');
+  }
+  el.innerHTML = `<div class="fpk-toggle" role="group" aria-label="Ordnen nach">${[['jahr','Nach Schuljahr'],['jg','Nach Jahrgang']].map(([w,t]) => `<button type="button" class="fpk-btn${archivSicht === w ? ' a1' : ''}" aria-pressed="${archivSicht === w}" onclick="archivSicht='${w}';renderArchiv()">${t}</button>`).join('')}</div>
+    <div class="card"><div class="card-body">${archivSicht === 'jg' ? '<p style="font-size:var(--s0);color:var(--ink-2);margin:0 0 var(--a1)">Hier steht zusammen, was derselbe Jahrgang von Klasse 5 an durchlaufen hat.</p>' : ''}${inhalt}</div></div>
+    <p style="font-size:var(--s0);color:var(--ink-2);margin-top:var(--a2)">Sitzungsprotokolle stehen weiter unter Teamsitzungen, abgeschlossene Haushaltsjahre unter Pauschale.</p>`;
+}
+async function archivLoeschen(id) {
+  const a = (S.archiv || []).find(x => x.id === id); if (!a) return;
+  if (!await uiConfirm('Das abgelegte Schuljahr ' + a.schuljahr + ' löschen?\n\nDas lässt sich nicht rückgängig machen.')) return;
+  S.archiv = S.archiv.filter(x => x.id !== id);
+  logActivity('del', 'hat das abgelegte Schuljahr ' + a.schuljahr + ' gelöscht', '');
+  saveArchiv(); saveActivity(); renderArchiv();
+}
+
+// ═══════════════════════════════════════════════════════
+// 8.3: SEKRETARIAT — „geliefert“ und „bezahlt“ über den Link in der Bestellmail
+// ═══════════════════════════════════════════════════════
+/* Die Angaben stehen hinter dem #-Zeichen der Adresse und gehen nicht an den Webserver. */
+function sekLink(art, daten) {
+  const b = new TextEncoder().encode(JSON.stringify(daten)); let s = ''; b.forEach(x => { s += String.fromCharCode(x); });
+  const basis = location.protocol === 'https:' ? location.origin + location.pathname : 'https://peterweins.github.io/gu-team-tool/';
+  return basis + '#' + art + '=' + btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+/* Liest den Link aus einer Adresse oder einer eingefügten Mail, auch mit Zeilenumbruch oder Zitatzeichen */
+function sekLies(text, art) {
+  const roh = String(text || '').replace(/\r/g,'').replace(/\n[> ]+/g,'\n'), fassungen = [roh];
+  try { fassungen.push(decodeURIComponent(roh)); } catch(e) { fassungen.push(roh.replace(/%23/g,'#').replace(/%3D/gi,'=')); }
+  for (const f of fassungen) for (const r of ['#' + art + '=([\\w\\-\\s]+?)\\s*\\(Ende\\)', '#' + art + '=([\\w\\-]+)']) {
+    const t = f.match(new RegExp(r)); if (!t) continue;
+    try {
+      const s = atob(t[1].replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/'));
+      const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(s, c => c.charCodeAt(0))));
+      if (o && o.v === 1) return o;
+    } catch(e) {}
+  }
+  return null;
+}
+const sekId = x => String(x || '').replace(/[^\w-]/g,'_');
+const sekTag = d => d ? d.split('-').reverse().join('.') : '';
+let SEK = [];
+function sekLaden() {
+  try { const l = JSON.parse(guHol('gu-sekretariat') || '[]'); SEK = (Array.isArray(l) ? l : []).filter(x => x && x.id).map(x => Object.assign({}, x, { id:sekId(x.id) })); } catch(e) { SEK = []; }
+}
+function sekSpeichern() { guSetz('gu-sekretariat', JSON.stringify(SEK)); }
+function sekAufnehmen(p) {
+  if (!p || !Array.isArray(p.w)) return 0;
+  let neu = 0;
+  p.w.forEach(w => {
+    if (!Array.isArray(w) || !w[0]) return;
+    const id = sekId(w[0]); if (SEK.some(x => x.id === id)) return;
+    SEK.push({ id, text:String(w[1] || '(ohne Bezeichnung)'), preis:Number(w[2]) || 0, anzahl:Number(w[3]) || 1, jahr:String(p.j || ''), am:/^\d{4}-\d\d-\d\d$/.test(p.d) ? p.d : '', g:'', p:null, mg:'', mp:null });
+    neu++;
+  });
+  sekSpeichern(); return neu;
+}
+function sekStart() {
+  window.addEventListener('hashchange', () => { if (/^#(bestellung=|sekretariat|rueckmeldung=)/.test(location.hash)) location.reload(); });
+  if (!/^#(bestellung=|sekretariat)/.test(location.hash)) return false;
+  document.title = 'Le.pApP · Bestellungen Inklusionspauschale'; document.body.classList.add('sek-an');
+  sekLaden();
+  let kaputt = false;
+  if (location.hash.startsWith('#bestellung=')) {
+    const p = sekLies(location.hash, 'bestellung'); if (p) sekAufnehmen(p); else kaputt = true;
+    try { history.replaceState(null, '', location.pathname + location.search + '#sekretariat'); } catch(e) {}
+  }
+  const el = document.createElement('main'); el.className = 'sek'; el.id = 'sek'; document.querySelector('.app').appendChild(el);
+  sekZeichnen();
+  guSetz('gu-probe', '1'); try { localStorage.removeItem('gu-probe'); } catch(e) {}
+  if (kaputt) uiAlert('Der Link ist unvollständig angekommen.\n\nBitte die ganze Bestellmail kopieren und unten unter „Bestellung aus einer Mail einfügen“ einsetzen.');
+  window.addEventListener('storage', e => { if (e.key === 'gu-sekretariat' && !guTippt()) { sekLaden(); sekZeichnen(); } });
+  return true;
+}
+const sekOffen = x => x.g !== x.mg || x.p !== x.mp;
+const sekFertig = x => x.g && x.p !== null && !sekOffen(x);
+function sekPosten(x) {
+  return `<article class="post"><h2>${esc(x.text)}</h2>
+    <p class="klein">${x.anzahl} × ${ipFmtEur(x.preis)} = ${ipFmtEur(x.anzahl * x.preis)}${x.jahr ? ' · Pauschale ' + esc(x.jahr) : ''}${x.am ? ' · Bestellmail vom ' + sekTag(x.am) : ''}</p>
+    <div class="felder">
+      <div><label for="sg-${x.id}">geliefert am</label><input type="date" id="sg-${x.id}" value="${esc(x.g)}" max="${stzIsoDate(new Date())}" onchange="sekGeliefert('${x.id}',this)"></div>
+      ${x.g ? '' : `<button type="button" class="btn-secondary" onclick="sekHeute('${x.id}')" aria-label="Heute geliefert: ${esc(x.text)}">heute geliefert</button>`}
+      <div><label for="sp-${x.id}">bezahlter Endpreis in €</label><input type="text" inputmode="decimal" autocomplete="off" id="sp-${x.id}" value="${ipFmtFeld(x.p)}" placeholder="noch offen" onchange="sekBezahlt('${x.id}',this)"></div>
+    </div></article>`;
+}
+function sekZeichnen() {
+  const el = document.getElementById('sek'); if (!el) return;
+  const offen = SEK.filter(x => !sekFertig(x)), fertig = SEK.filter(sekFertig), melden = SEK.filter(sekOffen).length;
+  behalteEingaben(el, () => { el.innerHTML = `<div class="gu-warn" id="sek-warn" role="alert"${guSpeicherOk ? ' hidden' : ''}><span><strong>Dieser Browser speichert gerade nichts.</strong> Bitte die Rückmeldung abschicken, bevor du die Seite schließt.</span></div>
+    <header class="kg-kopf"><p class="kg-kicker"><span>GU-Team · Kupferstädter Gesamtschule Stolberg</span><span class="kg-stand">Sekretariat</span></p>
+    <h1 class="kg-title">Bestellungen aus der Inklusionspauschale</h1>
+    <p class="kg-lead">Bitte eintragen, was geliefert und was bezahlt ist. Danach unten die Rückmeldung an das GU-Team schicken.</p></header>
+    ${offen.map(sekPosten).join('') || '<p>Zurzeit ist nichts offen.</p>'}
+    <section class="post"><h2>Rückmeldung an das GU-Team</h2>
+      <p class="klein" id="sek-info" role="status">${melden ? melden + (melden === 1 ? ' Posten ist' : ' Posten sind') + ' geändert und noch nicht gemeldet. Am einfachsten: Text kopieren, auf die Bestellmail antworten und einfügen.' : 'Alles gemeldet. Neue Einträge erscheinen hier.'}</p>
+      <div class="knoepfe"><button type="button" class="btn-primary" onclick="sekMelden('kopie')" ${melden ? '' : 'disabled'}>Rückmeldung kopieren</button><button type="button" class="btn-secondary" onclick="sekMelden('mail')" ${melden ? '' : 'disabled'}>Mailprogramm öffnen</button><button type="button" class="btn-secondary" id="sek-fertig" onclick="sekGemeldet()" hidden>Abgeschickt</button></div>
+      <textarea id="sek-text" aria-label="Text der Rückmeldung" readonly hidden></textarea></section>
+    ${fertig.length ? `<details class="arch"><summary>Erledigt und gemeldet: ${fertig.length}</summary><div class="arch-in">${fertig.map(sekPosten).join('')}<button type="button" class="btn-secondary" onclick="sekAufraeumen()">Erledigte aus dieser Liste entfernen</button></div></details>` : ''}
+    <details class="arch"><summary>Bestellung aus einer Mail einfügen</summary><div class="arch-in"><label for="sek-ein">Falls der Link nicht geht: die ganze Bestellmail hier einfügen</label><textarea id="sek-ein"></textarea><div class="knoepfe"><button type="button" class="btn-secondary" onclick="sekEinfuegen()">Übernehmen</button></div></div></details>
+    <p class="klein" style="margin-top:var(--a3)">Die Einträge bleiben in diesem Browser. Setze dir ein Lesezeichen, dann findest du die Liste wieder. Diese Seite verschickt nichts von selbst.</p>
+    <p class="klein">Konzept &amp; Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet · Le.pApP · GU-Team-Tool 8.3 · MIT-Lizenz</p>`; });
+}
+function sekHeute(id) { const x = SEK.find(y => y.id === id); if (x) { x.g = stzIsoDate(new Date()); sekSpeichern(); sekZeichnen(); const f = document.getElementById('sg-' + id); if (f) f.focus(); } }
+function sekGeliefert(id, el) {
+  const x = SEK.find(y => y.id === id); if (!x) return;
+  if (el.value && (!stzDatumOk(el.value) || el.value > stzIsoDate(new Date()))) { el.value = x.g; spToast('Das Datum ist unvollständig oder liegt in der Zukunft. Der bisherige Eintrag bleibt.', ''); return; }
+  x.g = el.value; el.defaultValue = el.value; sekSpeichern(); sekZeichnen();
+}
+function sekBezahlt(id, el) {
+  const x = SEK.find(y => y.id === id); if (!x) return;
+  const n = ipZahl(el.value);
+  if (Number.isNaN(n)) { el.setAttribute('aria-invalid','true'); spToast('Das ist kein gültiger Betrag. Beispiel: 48,50', ''); return; }
+  x.p = n; el.value = el.defaultValue = ipFmtFeld(n); sekSpeichern(); sekZeichnen();
+}
+function sekText() {
+  const l = SEK.filter(sekOffen);
+  return 'Hallo,\n\nRückmeldung zu den Bestellungen aus der Inklusionspauschale:\n\n' + l.map((x, i) => (i+1) + '. ' + x.text + ': ' +
+    [x.g ? 'geliefert am ' + sekTag(x.g) : x.mg ? 'doch nicht geliefert' : '', x.p !== null ? 'bezahlt ' + ipFmtEur(x.p) : x.mp !== null ? 'doch nicht bezahlt' : ''].filter(Boolean).join(', ')).join('\n') +
+    '\n\nZum Übernehmen im GU-Team-Tool diese Mail kopieren und unter Pauschale bei „Rückmeldung des Sekretariats eintragen“ einfügen:\n' +
+    sekLink('rueckmeldung', { v:1, r:l.map(x => [x.id, x.g || (x.mg ? '' : null), x.p !== null ? x.p : (x.mp !== null ? '' : null)]) }) + '\n(Ende)\n\nViele Grüße';
+}
+let sekStand = [];
+async function sekMelden(weg) {
+  const text = sekText(), feld = document.getElementById('sek-text'), info = document.getElementById('sek-info'), f = document.getElementById('sek-fertig');
+  sekStand = SEK.filter(sekOffen).map(x => ({ id:x.id, g:x.g, p:x.p }));
+  feld.value = feld.defaultValue = text; feld.hidden = false;
+  if (weg === 'mail') {
+    const url = 'mailto:?subject=' + encodeURIComponent('Rückmeldung Inklusionspauschale') + '&body=' + encodeURIComponent(text.replace(/\n/g,'\r\n'));
+    if (url.length > 1900) { info.textContent = 'Der Text ist für manche Mailprogramme zu lang. Bitte „Rückmeldung kopieren“ nehmen.'; return; }
+    const l = document.createElement('a'); l.href = url; document.body.appendChild(l); l.click(); l.remove();
+    info.textContent = 'Dein Mailprogramm sollte sich öffnen. Passiert nichts, nimm „Rückmeldung kopieren“. Danach hier „Abgeschickt“ wählen.';
+  } else info.textContent = await ipKopieren(feld) ? 'Kopiert. Antworte auf die Bestellmail, füge den Text ein und schicke ihn ab. Danach hier „Abgeschickt“ wählen.' : 'Kopieren hat nicht geklappt. Bitte den Text unten markieren und mit Strg+C kopieren.';
+  f.hidden = false;
+}
+function sekGemeldet() {
+  sekStand.forEach(s => { const x = SEK.find(y => y.id === s.id); if (x) { x.mg = s.g; x.mp = s.p; } });
+  sekSpeichern(); sekZeichnen(); spToast('Als gemeldet vermerkt', 'success');
+}
+async function sekAufraeumen() {
+  if (!await uiConfirm('Alle erledigten und gemeldeten Posten aus dieser Liste entfernen?\n\nIm GU-Team-Tool bleiben sie erhalten.')) return;
+  SEK = SEK.filter(x => !sekFertig(x)); sekSpeichern(); sekZeichnen();
+}
+function sekEinfuegen() {
+  const f = document.getElementById('sek-ein'), p = sekLies(f.value, 'bestellung');
+  if (!p) { uiAlert('In diesem Text steckt kein lesbarer Link einer Bestellung. Bitte die ganze Mail kopieren.'); return; }
+  const n = sekAufnehmen(p); f.value = ''; sekZeichnen();
+  spToast(n ? n + (n === 1 ? ' Posten übernommen' : ' Posten übernommen') : 'Diese Bestellung steht schon in der Liste', n ? 'success' : '');
+}
+/* Seite des GU-Teams */
+function sekFinde(id) {
+  const o = ipEnsure(); let a = o.artikel.find(x => x.id === id); if (a) return a;
+  for (const f of (o.frueher || [])) { a = (f.artikel || []).find(x => x.id === id && !x.mitgenommen); if (a) return a; }
+  return null;
+}
+async function sekUebernehmen(p) {
+  if (!p || !Array.isArray(p.r)) { await uiAlert('In diesem Text steckt keine lesbare Rückmeldung. Bitte die ganze Mail des Sekretariats kopieren.'); return false; }
+  const tun = [], zeilen = []; let fremd = 0, gleich = 0;
+  p.r.forEach(r => {
+    if (!Array.isArray(r)) return;
+    const a = sekFinde(sekId(r[0])); if (!a) { fremd++; return; }
+    const neu = {}, was = [], g = r[1], b = r[2];
+    if (typeof g === 'string' && (g === '' || (stzDatumOk(g) && g <= stzIsoDate(new Date()))) && g !== (a.geliefertAm || '')) { neu.geliefertAm = g; was.push((g ? 'geliefert am ' + sekTag(g) : 'doch nicht geliefert') + (a.geliefertAm ? ' (bisher ' + sekTag(a.geliefertAm) + ')' : '')); }
+    const preis = b === '' ? null : typeof b === 'number' && isFinite(b) && b >= 0 ? Math.round(b * 100) / 100 : undefined, alt = ipIstBezahlt(a) ? Number(a.preisBezahlt) : null;
+    if (preis !== undefined && preis !== alt) { neu.preisBezahlt = preis; was.push((preis === null ? 'doch nicht bezahlt' : 'bezahlt ' + ipFmtEur(preis)) + (alt !== null ? ' (bisher ' + ipFmtEur(alt) + ')' : '')); }
+    if (!was.length) { gleich++; return; }
+    tun.push([a, neu]); zeilen.push('• ' + (a.bezeichnung || '(ohne Bezeichnung)') + ': ' + was.join(', '));
+  });
+  if (!tun.length) {
+    await uiAlert(fremd ? 'Dieser Browser kennt die gemeldeten Bestellungen nicht (' + fremd + ').\n\nLies zuerst den aktuellen Team-Stand ein oder füge die Mail dort ein, wo du sonst mit dem Tool arbeitest.' : 'Diese Rückmeldung ist schon eingetragen.');
+    return false;
+  }
+  if (!await uiConfirm('Rückmeldung des Sekretariats übernehmen?\n\n' + zeilen.join('\n') + (gleich ? '\n\nSchon eingetragen: ' + gleich : '') + (fremd ? '\n\nIn diesem Browser unbekannt und deshalb übersprungen: ' + fremd : ''))) return false;
+  tun.forEach(([a, neu]) => Object.assign(a, neu));
+  logActivity('check', 'hat eine Rückmeldung des Sekretariats übernommen', tun.map(([a]) => a.bezeichnung).join(' · '));
+  updatePresence(); saveIP(); saveActivity(); renderIP();
+  spToast('Rückmeldung übernommen', 'success');
+  return true;
+}
+function sekRueckDialog() {
+  const vorher = document.activeElement, bg = document.createElement('div'); bg.className = 'ui-dlg-bg';
+  bg.innerHTML = `<div class="ui-dlg mail" role="dialog" aria-modal="true" aria-label="Rückmeldung des Sekretariats eintragen">
+    <p><strong>Rückmeldung des Sekretariats eintragen</strong></p>
+    <label for="sek-rueck">Die ganze Mail des Sekretariats hier einfügen. Vor dem Eintragen siehst du, was sich ändert.</label>
+    <textarea id="sek-rueck" class="kurz"></textarea>
+    <div class="ui-dlg-ft"><button type="button" data-zu>Abbrechen</button><button type="button" class="ok" data-ok>Prüfen</button></div></div>`;
+  const zu = () => { document.removeEventListener('keydown', taste, true); bg.remove(); try { vorher && vorher.focus(); } catch(e) {} };
+  const taste = e => { if (e.key === 'Escape' && [...document.querySelectorAll('.ui-dlg-bg')].pop() === bg) { e.preventDefault(); e.stopPropagation(); zu(); } };
+  bg.querySelector('[data-zu]').onclick = zu;
+  bg.querySelector('[data-ok]').onclick = async () => { if (await sekUebernehmen(sekLies(bg.querySelector('textarea').value, 'rueckmeldung'))) zu(); };
+  document.body.appendChild(bg); document.addEventListener('keydown', taste, true); bg.querySelector('textarea').focus();
+}
+async function sekRueckAusAdresse() {
+  if (!location.hash.startsWith('#rueckmeldung=')) return;
+  const p = sekLies(location.hash, 'rueckmeldung');
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  showTab('pauschale'); await sekUebernehmen(p);
+}
+
 
 function renderFPKCards() {
   const wrap = document.getElementById('fpk-cards-wrap');
@@ -5736,17 +6105,20 @@ function renderAll(){
   renderJahresplanung();
   renderSitzungen();
   renderIP();
+  renderArchiv();
   renderKopf();
   renderStart();
   renderIchZeile();
 }
 (async()=>{
+  if (sekStart()) return;   // 8.3: Link aus der Bestellmail
   await loadAll();
   setupIdentity();
   // v7.2: curFPK auf die aktuelle (nächste in der Zukunft) FPK setzen
   if (typeof activeFPK === 'function') curFPK = activeFPK();
   renderAll();
   setTimeout(kgScharf, 0);
+  sekRueckAusAdresse();
   // Aktive-Avatars und Activity-Times jede Minute neu rendern (live "vor X Min.")
   setInterval(()=>{ renderActivity(); renderActiveAvatars(); }, 60000);
   // 8.2: Nach Mitternacht stimmen „heute“, Fristen und nächste Sitzung sonst nicht mehr
@@ -6002,7 +6374,8 @@ function renderJahrgaenge() {
         </div>
         <div class="flex items-center gap-8">
           <span class="badge ${susBadgeCls}">${susLabel}</span>
-          <button class="btn-assign" onclick="openAssignModal(${jg})">Bearbeiten</button>
+          <button class="btn-assign" onclick="jpOeffne(${jg})" aria-label="Planung für Jahrgang ${jg}">Planung</button>
+          <button class="btn-assign" onclick="openAssignModal(${jg})" aria-label="Zuordnung für Jahrgang ${jg} bearbeiten">Bearbeiten</button>
         </div>
       </div>
       <div class="jg-bd">
@@ -6358,6 +6731,8 @@ function spBuildSnapshot() {
     activity:   S.activity,
     presence:   S.presence,
     jahresplan: S.jahresplan,
+    jgPlan:     S.jgPlan,
+    archiv:     S.archiv,
     sitzungen:  S.sitzungen,
     inklusionspauschale: S.inklusionspauschale,
     sjVerlauf:  sjVerlauf(),
@@ -6379,6 +6754,8 @@ function spApplySnapshot(p) {
   if (p.jgMeta)       S.jgMeta      = p.jgMeta;
   if (p.activity)     S.activity    = p.activity;
   if (p.jahresplan)   S.jahresplan  = p.jahresplan;
+  if (p.jgPlan)       S.jgPlan      = p.jgPlan;
+  if (p.archiv)       S.archiv      = p.archiv;
   if (p.sitzungen)    S.sitzungen   = p.sitzungen;
   if (p.inklusionspauschale) S.inklusionspauschale = p.inklusionspauschale;
   S.sjVerlauf = Array.isArray(p.sjVerlauf) ? p.sjVerlauf : [];   // Sicherungen gehören zum Stand, nicht zum Browser
@@ -6404,6 +6781,8 @@ function spApplySnapshot(p) {
   guSetz('gu-activity',  JSON.stringify(S.activity||[]));
   guSetz('gu-presence',  JSON.stringify(S.presence||{}));
   guSetz('gu-jahresplan',JSON.stringify(S.jahresplan||{}));
+  guSetz('gu-jgplan', JSON.stringify(S.jgPlan||{}));
+  guSetz('gu-archiv', JSON.stringify(S.archiv||[]));
   guSetz('gu-sitzungen', JSON.stringify(S.sitzungen||{themenspeicher:[],protokolle:{}}));
   if (S.inklusionspauschale) guSetz('gu-inklusionspauschale', JSON.stringify(S.inklusionspauschale));
 }
@@ -6475,13 +6854,16 @@ function spMergeStates(server, local) {
   const nachId = (a, b) => { const m = new Map(); (a||[]).concat(b||[]).forEach(x => { if (x && x.id) m.set(x.id, Object.assign({}, m.get(x.id), x)); }); return [...m.values()]; };
   merged.jahresplan = {};
   new Set([...Object.keys(server.jahresplan||{}), ...Object.keys(local.jahresplan||{})]).forEach(mo => {
-    const a = (server.jahresplan||{})[mo] || {}, b = (local.jahresplan||{})[mo] || {}, o = { done:{}, meta:{}, custom:nachId(a.custom, b.custom), hidden:Object.assign({}, a.hidden, b.hidden) };
+    const a = (server.jahresplan||{})[mo] || {}, b = (local.jahresplan||{})[mo] || {}, o = { done:{}, meta:{}, custom:nachId(a.custom, b.custom), hidden:Object.assign({}, a.hidden, b.hidden), jg:Object.assign({}, a.jg, b.jg) };
     new Set([...Object.keys(a.done||{}), ...Object.keys(b.done||{})]).forEach(t => {
       const ma = (a.meta||{})[t], mb = (b.meta||{})[t], vonA = ma && (!mb || ma.at > mb.at);   // die jüngere Handlung gilt
       o.done[t] = !!((vonA ? a : b).done||{})[t]; const m = vonA ? ma : mb; if (m) o.meta[t] = m;
     });
     merged.jahresplan[mo] = o;
   });
+  merged.jgPlan = {};
+  JGS.forEach(j => { const a = (server.jgPlan||{})[j], b = (local.jgPlan||{})[j], w = !a ? b : !b ? a : (a.at > b.at ? a : b); if (w) merged.jgPlan[j] = w; });
+  merged.archiv = nachId(server.archiv, local.archiv).sort((x,y) => (y.at||0) - (x.at||0));
   const sa = server.sitzungen || {}, sb = local.sitzungen || {}, prot = {};
   new Set([...Object.keys(sa.protokolle||{}), ...Object.keys(sb.protokolle||{})]).forEach(id => {
     const a = (sa.protokolle||{})[id], b = (sb.protokolle||{})[id];
